@@ -96,6 +96,30 @@ df = pd.DataFrame({{'a': [1, 2,3]}})
 ]], {}))
 table.insert(snippets, toy_data)
 
+local start = s("start", fmt([[
+title: "title"
+author: "Albert Lee"
+date: ""
+tags:
+  - quarto
+  - visualization
+execute:
+  echo: false
+format:
+  html:
+    theme: cyborg
+    page-layout: full
+    toc: true
+    toc-depth: 5
+    number-sections: true
+    self-contained: true
+    smooth-scroll: true
+    smooth-scroll: true
+    code-line-numbers: true
+    #code-fold: true
+    #code-tools: true
+]], {}))
+table.insert(snippets, start)
 
 
 -- End Refactoring --
