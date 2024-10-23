@@ -350,3 +350,5 @@ ghce() {
 
 	GH_DEBUG="$GH_DEBUG" gh copilot explain "$@"
 }
+
+[[ -s "/Users/me/.gvm/scripts/gvm" ]] && source "/Users/me/.gvm/scripts/gvm"
