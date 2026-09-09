@@ -1,0 +1,16 @@
+# english-fix--phrasing.yml
+#
+# Multi-word strings from the English Fix Log that are never correct in any context.
+# Same gate as english-fix--spelling.yml: a phrase that is defensible in some register
+# does NOT belong here. `visually see` and `auto update` were both rejected on that
+# ground, since each is correct in a contrast or as a verb phrase.
+
+matches:
+  # `sub` is a bound prefix, so the spaced form leaves a fragment, never a loose compound.
+  - {trigger: "sub millisecond", replace: "sub-millisecond", word: true}
+
+  # `for no reason` is fixed in the singular, the way `on purpose` and `by mistake` are.
+  - {trigger: "for no reasons", replace: "for no reason", word: true}
+
+  # `well` intensifies participles (`well known`, `well written`), not plain adjectives.
+  - {trigger: "well legible", replace: "legible", word: true}

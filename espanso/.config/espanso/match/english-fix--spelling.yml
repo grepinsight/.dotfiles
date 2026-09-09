@@ -1,0 +1,53 @@
+# english-fix--spelling.yml
+#
+# Dead-string corrections harvested from the English Fix Log.
+#
+# Inclusion gate (from the log's own rules, do not relax it):
+#   1. The trigger must be a DEAD STRING: never a valid word or token in any context.
+#      `eman` (a given name), `bing`, `Doe`, `lustre`, `oneline` (the git flag), and a bare
+#      `e` all failed this test and are deliberately absent.
+#   2. One correct output, decidable without sentence context.
+#   3. No product names. This repo is public, so `hammerssoon` and `Anthena` are excluded
+#      even though both are dead strings.
+#
+# `word: true` means the trigger only fires on a whole-word boundary, so `conver` cannot
+# fire inside `convergence`.
+
+matches:
+  # --- transpositions (motor slips, not knowledge gaps) ---
+  - {trigger: "teh", replace: "the", word: true, propagate_case: true}
+  - {trigger: "wiht", replace: "with", word: true, propagate_case: true}
+  - {trigger: "sfhit", replace: "shift", word: true, propagate_case: true}
+  - {trigger: "shoudl", replace: "should", word: true, propagate_case: true}
+  - {trigger: "beacuse", replace: "because", word: true, propagate_case: true}
+  - {trigger: "acitivty", replace: "activity", word: true, propagate_case: true}
+  - {trigger: "probalby", replace: "probably", word: true, propagate_case: true}
+  - {trigger: "compilant", replace: "compliant", word: true, propagate_case: true}
+  - {trigger: "antomic", replace: "atomic", word: true, propagate_case: true}
+  - {trigger: "specifcying", replace: "specifying", word: true, propagate_case: true}
+
+  # --- dropped letters ---
+  - {trigger: "phrse", replace: "phrase", word: true, propagate_case: true}
+  - {trigger: "conver", replace: "convert", word: true, propagate_case: true}
+  - {trigger: "offical", replace: "official", word: true, propagate_case: true}
+  - {trigger: "dimenional", replace: "dimensional", word: true, propagate_case: true}
+  - {trigger: "birthay", replace: "birthday", word: true, propagate_case: true}
+  - {trigger: "vanila", replace: "vanilla", word: true, propagate_case: true}
+  - {trigger: "filesytems", replace: "filesystems", word: true, propagate_case: true}
+
+  # --- stray / doubled letters ---
+  - {trigger: "notesl", replace: "notes", word: true, propagate_case: true}
+  - {trigger: "nound", replace: "noun", word: true, propagate_case: true}
+  - {trigger: "unsreadable", replace: "unreadable", word: true, propagate_case: true}
+  - {trigger: "refeering", replace: "referring", word: true, propagate_case: true}
+  - {trigger: "fastqest", replace: "fastest", word: true, propagate_case: true}
+  - {trigger: "resontates", replace: "resonates", word: true, propagate_case: true}
+  - {trigger: "ssabbatical", replace: "sabbatical", word: true, propagate_case: true}
+  - {trigger: "cannonical", replace: "canonical", word: true, propagate_case: true}
+  - {trigger: "cheeck", replace: "cheek", word: true, propagate_case: true}
+
+  # --- usage, one correct output ---
+  - {trigger: "publically", replace: "publicly", word: true, propagate_case: true}
+
+  # --- camelCase target, propagate_case omitted so the capitalisation survives ---
+  - {trigger: "weeekstart", replace: "weekStart", word: true}
