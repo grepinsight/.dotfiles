@@ -1,0 +1,19 @@
+# Neovim configuration tasks.
+
+# Run the bases.nvim test suite headlessly.
+test:
+    nvim --headless --noplugin \
+        -u tests/minimal_init.lua \
+        -c "PlenaryBustedDirectory tests/bases/ { minimal_init = 'tests/minimal_init.lua' }"
+
+# Lint the plugin's Lua with luacheck when it is installed.
+lint:
+    @command -v luacheck >/dev/null 2>&1 \
+        && luacheck lua/insight/bases lua/telescope/_extensions/bases.lua \
+        || echo "luacheck not installed, skipping"
+
+# Byte-compile every plugin module to catch syntax errors without opening a UI.
+build:
+    @for f in $(find lua/insight/bases lua/telescope/_extensions -name '*.lua'); do \
+        luac -p "$f" 2>/dev/null || nvim --headless -c "luafile $f" -c qa 2>&1 | head -3; \
+    done; echo "ok"

@@ -8,7 +8,7 @@
 
 An Obsidian `.base` file is a saved query with columns: a filter over the vault plus a
 declared set of attributes to show. The vault holds 98 of them, and 75 declare more than
-one view. `01-Atlas/Projects.base` alone declares seven views, each returning a different
+one view. Two do not parse (see Known gaps), so 96 are reachable, declaring 362 views. `01-Atlas/Projects.base` alone declares seven views, each returning a different
 result set.
 
 None of that is reachable from Neovim today. `obsidian.nvim` is installed and handles note
@@ -67,6 +67,10 @@ bases-query --list-views --vault ~/vault
 Walks the vault for `*.base`, parses each, emits one object per base/view pair. `base` is
 relative to the vault root so the picker can render it without string surgery.
 
+Each entry also carries the view's declared `columns`, added during implementation: JSON
+objects are unordered and serde emits keys alphabetically, so a decoded row cannot tell a
+consumer which columns the base author put first.
+
 This makes the `BASE_FILE` positional optional in clap. Passing both `--list-views` and a
 base file is rejected with a message saying to pick one, rather than silently ignoring an
 argument.
@@ -90,13 +94,18 @@ lua/insight/bases/
   preview.lua   key/value previewer
   picker.lua    the two pickers, wired together
 lua/telescope/_extensions/bases.lua    extension registration
-lua/plugins/bases.lua                  lazy.nvim spec
+plugin/bases.lua                       :Bases and <leader>ob
 tests/bases/cli_spec.lua
 tests/bases/entry_spec.lua
 ```
 
 `lua/insight/` is the existing personal namespace, currently holding only
 `disable_builtins.lua`. The plugin goes there rather than adding a new top-level directory.
+
+Entry points live in `plugin/bases.lua` rather than a `lua/plugins/` spec, decided during
+implementation: a second lazy.nvim spec for `telescope.nvim` is merged with the existing one
+in `lua/plugins/telescope.lua`, and the later `config` wins, which would have silently
+replaced that file's setup.
 
 Each module answers one question. `cli.lua` knows how to talk to the binary and nothing
 about Telescope. `entry.lua` turns a row into a display string and nothing about
@@ -107,7 +116,7 @@ subprocesses. That split is what makes the two of them testable without opening 
 ```
 :Bases
   |- cli.list_views()  ->  bases-query --list-views --vault $VAULT
-  |     -> [{base, view}] x 364
+  |     -> [{base, view, columns}] x 362
   |- telescope picker  ->  "Projects . Next Actions"
         |- <CR>
              |- cli.query(base, view)
@@ -124,13 +133,20 @@ with a callback, so neither picker blocks while the vault is walked.
 
 ### Which two columns
 
-Default: the first two entries in the view's `order` after `file.name`, each truncated to a
-configurable width. Predictable, and it honors the order the base author chose.
+**Revised during implementation.** The original rule was "the first two entries in the
+view's `order` after `file.name`". Driving the finished chain against the real vault showed
+it picking `next_action` and `restart_with` on `Projects.base`, both of them sentences,
+which at 16 cells render as `08-PLAN Stage 0…` and `open workshop-r…` and identify nothing.
+The rule produced the wrong answer on the base the approved mockup was drawn from, which
+showed `active  workshop`.
 
-Rejected alternative: rank by the view's `columnSize` hints and show the two narrowest,
-which would automatically avoid the 430px `next_action`. It couples what Neovim shows to a
-column width dragged in Obsidian, which is a surprising action at a distance. A per-base
-`columns` config key covers the cases where the default picks badly.
+Shipped rule: among the declared columns, prefer those whose values actually fit the width,
+with declared order breaking ties. A column empty on every row ranks with the misfits rather
+than ahead of a real one. `Projects.base` therefore shows `status` and `area`.
+
+Rejected alternative, unchanged: rank by the view's `columnSize` hints. It couples what
+Neovim shows to a column width dragged in Obsidian, which is a surprising action at a
+distance. Judging by the data keeps the choice stable. A `columns` config key overrides.
 
 Fuzzy matching runs against the whole record rather than the visible substring, so an
 attribute that is not displayed is still searchable.
@@ -196,3 +212,18 @@ full record, so nothing is unreachable, only one keystroke further away.
 **Living in the dotfiles repo rather than its own.** The per-project-repo rule targets
 `~/src/99-*` and `01-Projects/`. This is Neovim configuration, it is useless outside this
 config, and splitting it out would mean a submodule for 500 lines of Lua.
+
+## Known gaps
+
+Two of the vault's 98 bases fail to parse and are skipped:
+
+```yaml
+order:
+  - created_at: desc    # a map where a column name belongs
+columns:                # not a key in the Bases schema
+  - title
+```
+
+`01-Atlas/Poems.base` and `01-Atlas/Recipes.base`. This is not valid Obsidian
+Bases syntax either (`order` is the column list, `sort` does ordering), so they are vault
+content to fix rather than a parser gap. The listing skips them and reports the other 96.
