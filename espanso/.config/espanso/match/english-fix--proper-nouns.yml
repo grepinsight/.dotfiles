@@ -1,0 +1,28 @@
+# english-fix--proper-nouns.yml
+#
+# Capitalisation of names that are ALSO ordinary words, harvested from
+# the English Fix Log (pinned row: "Proper noun: product
+# name typed lowercase", 83 instances and still climbing).
+#
+# Why these live here and not in english-fix--spelling.yml: that file's gate demands a
+# DEAD string, and a name like `alakazam` is a perfectly good word (the incantation).
+# The gate here is different and deliberately narrower:
+#
+#   1. The lowercase form must be WRONG WHENEVER IT NAMES THE THING, so the only cost of
+#      a false fire is a stray capital, never a wrong word.
+#   2. Public names only. Nothing internal, nothing employer-related. This repo is public.
+#   3. No `propagate_case`: the whole point is to force one specific casing.
+#
+# Known and accepted false fire: a URL typed in prose, `alakazam.co.uk` -> `Alakazam.co.uk`.
+# Hostnames are case-insensitive, so the link still resolves; it just looks odd.
+
+matches:
+  # Alakazam Magic (UK dealer). The lowercase form is the stage incantation, which is
+  # exactly the pun the shop is named for, and exactly why the capital carries meaning.
+  - {trigger: "alakazam", replace: "Alakazam", word: true}
+
+  # `in <shop>` for the seller. You buy AT a shop, or FROM it; `in` puts you inside the
+  # premises. The trailing-separator class is load-bearing: it keeps the rule off the
+  # possessive, where `in Alakazam's newsletter` is correct English and must survive.
+  - regex: "in alakazam(?P<sep>[ ,.;!?])"
+    replace: "at Alakazam{{sep}}"
