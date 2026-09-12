@@ -40,7 +40,7 @@ already show it.
 
 ## Requirements
 
-`bases-query` **0.3.0 or later** on `PATH`:
+`bases-query` **0.4.0 or later** on `PATH`:
 
 ```bash
 cd ~/src/99-Rust-Tools/bases-query && cargo install --path .
@@ -50,7 +50,8 @@ cd ~/src/99-Rust-Tools/bases-query && cargo install --path .
 `file.path`, without which this plugin cannot work at all. 0.3.0 made queries
 about five times faster, which is the difference between a picker that opens and
 one you wait on: the vault's largest base took 5.5 seconds on 0.2.0 and takes
-about one on 0.3.0.
+about one on 0.3.0. 0.4.0 parses the filter shapes Obsidian actually writes, and
+without it any view using a boolean or numeric filter errors instead of opening.
 
 ## Configuration
 
@@ -124,10 +125,16 @@ and the later `config` wins, which would silently replace that file's setup.
 just test        # from ~/.config/nvim
 ```
 
-60 specs under `tests/bases/`, run headlessly against plenary.
+62 specs under `tests/bases/`, run headlessly against plenary.
 
 ## Known gaps
 
 Two of the vault's 98 bases (`Poems.base`, `Recipes.base`) do not
 parse: they put a map where `order` expects a column name, which is not valid
 Bases syntax. They are skipped, and the other 96 list normally.
+
+14 of 362 views fail to parse because their filters do arithmetic on dates
+(`(today() - date(last_reviewed)).days > 30`, `startOfMonth(today())`,
+`tracking_month.contains(string(today().year))`). Selecting one reports the
+parse error and opens nothing. Supporting them needs an expression evaluator in
+bases-query rather than another filter pattern.

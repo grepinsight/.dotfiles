@@ -112,6 +112,21 @@ function M.parse(stdout)
   return decoded
 end
 
+--- Flatten anyhow's multi-line cause chain onto one line.
+---
+--- vim.notify shows a multi-line message through the more-prompt, so an error
+--- from the CLI stopped the editor on "Press ENTER" rather than just reporting
+--- itself. The chain reads fine as "context: cause".
+---@param stderr string
+---@return string
+local function compact(stderr)
+  local msg = stderr
+    :gsub("^Error:%s*", "")
+    :gsub("%s*Caused by:%s*", ": ")
+    :gsub("%s*\n%s*", " ")
+  return vim.trim(msg)
+end
+
 --- Turn a failed run into something worth reading.
 ---
 --- The CLI's own stderr is already specific ("View 'Nope' not found"), so it is
@@ -120,7 +135,7 @@ end
 function M.explain_failure(result, opts)
   local stderr = vim.trim(result.stderr or "")
   if stderr ~= "" then
-    return stderr
+    return compact(stderr)
   end
   if result.code == 127 or result.code == nil then
     return ("%s is not on PATH. Install it with:\n  %s"):format(opts.bin, INSTALL_HINT)

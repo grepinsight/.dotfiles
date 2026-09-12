@@ -54,6 +54,22 @@ describe("explain_failure", function()
     assert.is_truthy(msg:match("View 'Nope' not found"))
   end)
 
+  --- A multi-line vim.notify triggers the more-prompt, so a failed query stops
+  --- the editor on "Press ENTER" instead of just reporting itself.
+  it("collapses anyhow's cause chain onto one line", function()
+    local stderr = "Error: Failed to parse view filters\n\nCaused by:\n    Could not parse filter: owned == true\n"
+    local msg = cli.explain_failure({ code = 1, stderr = stderr }, { bin = "b" })
+    assert.is_falsy(msg:match("\n"))
+    assert.is_truthy(msg:match("Failed to parse view filters"))
+    assert.is_truthy(msg:match("owned == true"))
+    assert.is_falsy(msg:match("Caused by"))
+  end)
+
+  it("keeps a single-line stderr as it is", function()
+    local msg = cli.explain_failure({ code = 1, stderr = "View 'Nope' not found" }, { bin = "b" })
+    assert.are.equal("View 'Nope' not found", msg)
+  end)
+
   it("says something useful when the CLI fails silently", function()
     local msg = cli.explain_failure({ code = 2, stderr = "" }, { bin = "b" })
     assert.is_truthy(msg:match("2"))
