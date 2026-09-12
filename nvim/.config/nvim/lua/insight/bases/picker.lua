@@ -61,7 +61,7 @@ function M.rows(view_ref, opts)
           entry_maker = entry.maker(rows, view_ref.columns, opts),
         }),
         sorter = conf.generic_sorter({}),
-        previewer = preview.previewer(),
+        previewer = preview.previewer(opts),
         attach_mappings = function(prompt_bufnr, map)
           actions.select_default:replace(function()
             open(prompt_bufnr, "edit")

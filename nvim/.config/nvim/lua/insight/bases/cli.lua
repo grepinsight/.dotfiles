@@ -9,25 +9,70 @@ local M = {}
 local INSTALL_HINT =
   "cd ~/src/99-Rust-Tools/bases-query && cargo install --path ."
 
+--- Directories bases-query and this plugin both read a vault path from.
+---
+--- bases-query takes $VAULT (clap derives it from the --vault flag) and
+--- $OBSIDIAN_VAULT_PATH. Honouring the same names means setting one variable
+--- configures the CLI and the picker together instead of diverging.
+local VAULT_ENV = { "OBSIDIAN_VAULT", "VAULT", "OBSIDIAN_VAULT_PATH" }
+
+--- The vault containing `dir`, found by walking up for a `.obsidian/` directory.
+---
+--- This is the strongest signal there is: if the file being edited lives in a
+--- vault, that is the vault, whatever any config says. It is also what makes
+--- the plugin work on a machine it was never set up on, and it resolves nested
+--- vaults correctly by stopping at the first match rather than the outermost.
+---@return string?
+local function enclosing_vault(dir)
+  if not dir or dir == "" then
+    return nil
+  end
+  local found = vim.fs.find(".obsidian", { path = dir, upward = true, type = "directory" })[1]
+  return found and vim.fs.dirname(found) or nil
+end
+
 --- Where the vault lives.
 ---
---- Explicit setting first, then $OBSIDIAN_VAULT, then whatever the caller
---- passes as a fallback (in practice the `dir` obsidian.nvim already declares).
---- Returns nil rather than guessing, so the caller can name what it tried.
+--- In order: an explicit setting, the vault the current file sits in, the
+--- environment, then whatever the caller offers as a fallback (in practice the
+--- `dir` obsidian.nvim is configured with). Returns nil rather than guessing,
+--- so the caller can say what it tried.
+---@param opts table? vault, start_dir, fallback
 ---@return string?
 function M.resolve_vault(opts)
   opts = opts or {}
+
   if opts.vault and opts.vault ~= "" then
     return opts.vault
   end
-  local env = vim.env.OBSIDIAN_VAULT
-  if env and env ~= "" then
-    return env
+
+  local here = enclosing_vault(opts.start_dir or M.current_dir())
+  if here then
+    return here
   end
+
+  for _, name in ipairs(VAULT_ENV) do
+    local value = vim.env[name]
+    if value and value ~= "" then
+      return value
+    end
+  end
+
   if opts.fallback and opts.fallback ~= "" then
     return opts.fallback
   end
+
   return nil
+end
+
+--- Directory of the current buffer, falling back to the working directory.
+---@return string
+function M.current_dir()
+  local name = vim.api.nvim_buf_get_name(0)
+  if name ~= "" and vim.fn.filereadable(name) == 1 then
+    return vim.fs.dirname(name)
+  end
+  return vim.fn.getcwd()
 end
 
 --- Argv for listing every base/view pair.

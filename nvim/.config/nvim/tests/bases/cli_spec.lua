@@ -61,18 +61,82 @@ describe("explain_failure", function()
 end)
 
 describe("resolve_vault", function()
-  it("prefers an explicit setting", function()
-    assert.are.equal("/explicit", cli.resolve_vault({ vault = "/explicit" }))
+  local tmp
+
+  local function mkvault(rel)
+    local dir = tmp .. "/" .. rel
+    vim.fn.mkdir(dir .. "/.obsidian", "p")
+    return dir
+  end
+
+  before_each(function()
+    tmp = vim.fn.resolve(vim.fn.tempname())
+    vim.fn.mkdir(tmp, "p")
+    vim.env.OBSIDIAN_VAULT = nil
+    vim.env.VAULT = nil
+    vim.env.OBSIDIAN_VAULT_PATH = nil
   end)
 
-  it("falls back to the environment", function()
-    vim.env.OBSIDIAN_VAULT = "/from-env"
-    assert.are.equal("/from-env", cli.resolve_vault({}))
+  after_each(function()
+    vim.fn.delete(tmp, "rf")
     vim.env.OBSIDIAN_VAULT = nil
+    vim.env.VAULT = nil
+    vim.env.OBSIDIAN_VAULT_PATH = nil
+  end)
+
+  it("prefers an explicit setting over everything", function()
+    local vault = mkvault("v")
+    vim.env.OBSIDIAN_VAULT = "/from-env"
+    assert.are.equal("/explicit", cli.resolve_vault({ vault = "/explicit", start_dir = vault }))
+  end)
+
+  --- Being inside a vault is the strongest signal available, and the one that
+  --- makes the plugin work on a machine it was never configured for.
+  it("finds the vault containing the current file", function()
+    local vault = mkvault("v")
+    vim.fn.mkdir(vault .. "/01-Projects/deep", "p")
+    assert.are.equal(vault, cli.resolve_vault({ start_dir = vault .. "/01-Projects/deep" }))
+  end)
+
+  --- One vault can nest another inside it, so "nearest" and
+  --- "outermost" are different answers and only nearest is right.
+  it("picks the nearest vault when vaults are nested", function()
+    local outer = mkvault("outer")
+    vim.fn.mkdir(outer .. "/work/.obsidian", "p")
+    assert.are.equal(outer .. "/work", cli.resolve_vault({ start_dir = outer .. "/work" }))
+  end)
+
+  it("ignores a directory that merely looks like a vault root", function()
+    vim.fn.mkdir(tmp .. "/notavault/sub", "p")
+    assert.is_nil(cli.resolve_vault({ start_dir = tmp .. "/notavault/sub" }))
+  end)
+
+  it("falls back to the environment when outside every vault", function()
+    vim.env.OBSIDIAN_VAULT = "/from-env"
+    assert.are.equal("/from-env", cli.resolve_vault({ start_dir = tmp }))
+  end)
+
+  --- bases-query reads $VAULT (clap) and $OBSIDIAN_VAULT_PATH. Honouring the
+  --- same names means setting one thing configures the CLI and the plugin.
+  it("honours the same environment variables the CLI does", function()
+    vim.env.VAULT = "/from-vault-var"
+    assert.are.equal("/from-vault-var", cli.resolve_vault({ start_dir = tmp }))
+    vim.env.VAULT = nil
+
+    vim.env.OBSIDIAN_VAULT_PATH = "/from-path-var"
+    assert.are.equal("/from-path-var", cli.resolve_vault({ start_dir = tmp }))
+  end)
+
+  it("uses the caller's fallback last", function()
+    assert.are.equal("/fallback", cli.resolve_vault({ start_dir = tmp, fallback = "/fallback" }))
   end)
 
   it("returns nil when nothing resolves, so the caller can explain", function()
-    vim.env.OBSIDIAN_VAULT = nil
-    assert.is_nil(cli.resolve_vault({ fallback = nil }))
+    assert.is_nil(cli.resolve_vault({ start_dir = tmp }))
+  end)
+
+  it("treats an empty string as unset rather than as a path", function()
+    vim.env.OBSIDIAN_VAULT = ""
+    assert.are.equal("/fallback", cli.resolve_vault({ start_dir = tmp, fallback = "/fallback" }))
   end)
 end)

@@ -18,7 +18,11 @@ One picker lists every base/view pair. Selecting one opens its rows:
 ┌ 01-Atlas/Projects · Next Actions ────────────┐┌ Attributes ─────────────┐
 │ > 00-PROJECT                active  workshop ││ area        workshop    │
 │   2026-08-07--notes-kb      active  knowle…  ││ file.name   00-PROJECT  │
-│   2026-08-18--bike-route    active  hobby    ││ next_action 08-PLAN St… │
+│   2026-08-18--bike-route    active  hobby    ││ status      active      │
+│                                              ││ ──────────────────────  │
+│                                              ││ # Workshop Roadmap 2026 │
+│                                              ││                         │
+│                                              ││ ## Phase One            │
 └──────────────────────────────────────────────┘└─────────────────────────┘
 ```
 
@@ -30,18 +34,23 @@ One picker lists every base/view pair. Selecting one opens its rows:
 | `<C-t>` | open in a new tab |
 
 Typing filters on the whole record, including attributes the line has no room
-to show.
+to show. The right pane lists every attribute, then the note itself below a rule.
+The note's own frontmatter is dropped from that half, since the attributes above
+already show it.
 
 ## Requirements
 
-`bases-query` **0.2.0 or later** on `PATH`:
+`bases-query` **0.3.0 or later** on `PATH`:
 
 ```bash
 cd ~/src/99-Rust-Tools/bases-query && cargo install --path .
 ```
 
-0.2.0 is the first version with `--list-views` and the guarantee that every JSON
-row carries `file.path`. Earlier versions cannot drive this plugin.
+0.2.0 added `--list-views` and the guarantee that every JSON row carries
+`file.path`, without which this plugin cannot work at all. 0.3.0 made queries
+about five times faster, which is the difference between a picker that opens and
+one you wait on: the vault's largest base took 5.5 seconds on 0.2.0 and takes
+about one on 0.3.0.
 
 ## Configuration
 
@@ -49,15 +58,33 @@ Optional. `:Bases` works untouched.
 
 ```lua
 require("insight.bases").setup({
-  vault = nil,          -- default: $OBSIDIAN_VAULT, then obsidian.nvim's dir
+  vault = nil,          -- see Which vault, below
   bin = "bases-query",
   column_width = 16,    -- width of each attribute column
   name_width = 40,      -- cap on the note-name column
   columns_shown = 2,    -- how many attribute columns to show
   columns = nil,        -- override the automatic choice, e.g. { "status", "area" }
+  body_lines = 200,     -- lines of the note shown under its attributes; 0 for none
   telescope = {},       -- passed to both pickers
 })
 ```
+
+### Which vault
+
+Nothing is hardcoded. In order:
+
+1. the `vault` option, if set
+2. **the vault the current file is in**, found by walking up for a `.obsidian/`
+   directory
+3. `$OBSIDIAN_VAULT`, `$VAULT`, or `$OBSIDIAN_VAULT_PATH`, the same variables
+   `bases-query` itself reads, so setting one configures both
+4. the `dir` obsidian.nvim is configured with
+
+Step 2 does the work. Editing a note means you are standing in a vault, and that
+answers the question without configuration, on any machine, including a second
+vault nested inside the first: the walk stops at the nearest `.obsidian/`, not
+the outermost. If every step fails, the error names all four rather than
+guessing.
 
 ### Which columns get shown
 
@@ -97,7 +124,7 @@ and the later `config` wins, which would silently replace that file's setup.
 just test        # from ~/.config/nvim
 ```
 
-42 specs under `tests/bases/`, run headlessly against plenary.
+60 specs under `tests/bases/`, run headlessly against plenary.
 
 ## Known gaps
 

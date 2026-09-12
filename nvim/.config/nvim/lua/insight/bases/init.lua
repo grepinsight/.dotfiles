@@ -23,6 +23,9 @@ local defaults = {
   columns = nil,
   --- How many attribute columns to show on the entry line.
   columns_shown = 2,
+  --- Lines of the note to show under its attributes in the preview pane.
+  --- 0 shows attributes only.
+  body_lines = 200,
   --- Telescope picker options, merged into both pickers.
   telescope = {},
 }
