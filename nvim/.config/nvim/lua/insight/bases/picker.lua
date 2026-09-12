@@ -23,8 +23,14 @@ local function absolute(base, vault)
 end
 
 --- Rows of one view.
+---
+--- `on_back` reopens whatever picker led here. Passed in rather than calling
+--- M.views directly so this picker does not need to know it was reached from
+--- one, and so the caller can restore its own state.
 ---@param view_ref table {base, view, columns}
-function M.rows(view_ref, opts)
+---@param opts table
+---@param on_back function? reopen the previous picker
+function M.rows(view_ref, opts, on_back)
   cli.query(absolute(view_ref.base, opts.vault), view_ref.view, opts, function(rows, err)
     if err then
       return notify(err)
@@ -56,6 +62,7 @@ function M.rows(view_ref, opts)
     pickers
       .new(opts.telescope or {}, {
         prompt_title = title,
+        results_title = on_back and "<C-o> back to bases" or "Results",
         finder = finders.new_table({
           results = rows,
           entry_maker = entry.maker(rows, view_ref.columns, opts),
@@ -75,11 +82,67 @@ function M.rows(view_ref, opts)
           map({ "i", "n" }, "<C-t>", function()
             open(prompt_bufnr, "tabedit")
           end)
+          -- <C-o> is vim's jump-back, so it already means "where I came from".
+          -- <C-h> is taken by this config's select_horizontal.
+          if on_back then
+            map({ "i", "n" }, "<C-o>", function()
+              actions.close(prompt_bufnr)
+              on_back()
+            end)
+          end
           return true
         end,
       })
       :find()
   end)
+end
+
+--- The base/view picker itself.
+---
+--- Separate from M.views so returning here costs no second CLI call and can
+--- restore what was typed.
+---@param views table[] base/view pairs
+---@param opts table
+---@param prompt string? query to restore
+local function views_picker(views, opts, prompt)
+  local pickers = require("telescope.pickers")
+  local finders = require("telescope.finders")
+  local conf = require("telescope.config").values
+  local actions = require("telescope.actions")
+  local action_state = require("telescope.actions.state")
+
+  local picker_opts = vim.tbl_extend("force", opts.telescope or {}, {
+    default_text = prompt or "",
+  })
+
+  pickers
+    .new(picker_opts, {
+      prompt_title = ("Bases (%d views)"):format(#views),
+      finder = finders.new_table({
+        results = views,
+        entry_maker = function(view_ref)
+          local text = ("%s · %s"):format(label(view_ref.base), view_ref.view)
+          return { value = view_ref, display = text, ordinal = text }
+        end,
+      }),
+      sorter = conf.generic_sorter({}),
+      attach_mappings = function(prompt_bufnr)
+        actions.select_default:replace(function()
+          local selection = action_state.get_selected_entry()
+          -- Read the query before closing; the prompt buffer is gone after.
+          local typed = action_state.get_current_line()
+          actions.close(prompt_bufnr)
+          if not selection then
+            return
+          end
+          M.rows(selection.value, opts, function()
+            views_picker(views, opts, typed)
+          end)
+        end)
+        return true
+      end,
+    })
+    :find()
 end
 
 --- Every base/view pair in the vault.
@@ -91,36 +154,7 @@ function M.views(opts)
     if #views == 0 then
       return notify(("No .base files under %s"):format(opts.vault), vim.log.levels.WARN)
     end
-
-    local pickers = require("telescope.pickers")
-    local finders = require("telescope.finders")
-    local conf = require("telescope.config").values
-    local actions = require("telescope.actions")
-    local action_state = require("telescope.actions.state")
-
-    pickers
-      .new(opts.telescope or {}, {
-        prompt_title = ("Bases (%d views)"):format(#views),
-        finder = finders.new_table({
-          results = views,
-          entry_maker = function(view_ref)
-            local text = ("%s · %s"):format(label(view_ref.base), view_ref.view)
-            return { value = view_ref, display = text, ordinal = text }
-          end,
-        }),
-        sorter = conf.generic_sorter({}),
-        attach_mappings = function(prompt_bufnr)
-          actions.select_default:replace(function()
-            local selection = action_state.get_selected_entry()
-            actions.close(prompt_bufnr)
-            if selection then
-              M.rows(selection.value, opts)
-            end
-          end)
-          return true
-        end,
-      })
-      :find()
+    views_picker(views, opts, nil)
   end)
 end
 

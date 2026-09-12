@@ -227,3 +227,15 @@ columns:                # not a key in the Bases schema
 `01-Atlas/Poems.base` and `01-Atlas/Recipes.base`. This is not valid Obsidian
 Bases syntax either (`order` is the column list, `sort` does ordering), so they are vault
 content to fix rather than a parser gap. The listing skips them and reports the other 96.
+
+## Navigation, added after first use
+
+The two pickers only went one way, so opening the wrong base meant cancelling and
+starting over. The row picker now takes an `on_back` closure from whoever opened
+it, bound to `<C-o>`, vim's jump-back.
+
+Passing a closure rather than calling the view picker directly keeps the row
+picker ignorant of what led to it, and lets the caller restore its own state: the
+view list is handed back rather than re-fetched, and the query that was typed is
+restored as `default_text`. A row picker opened directly gets no closure, no
+binding, and no promise of one in its results title.

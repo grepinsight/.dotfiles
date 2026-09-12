@@ -29,9 +29,17 @@ One picker lists every base/view pair. Selecting one opens its rows:
 | Key | Action |
 |---|---|
 | `<CR>` | open the note |
+| `<C-o>` | back to the base list |
 | `<C-v>` | open in a vertical split |
 | `<C-x>` | open in a horizontal split |
 | `<C-t>` | open in a new tab |
+
+`<C-o>` is vim's jump-back, so it already means "where I came from". It returns
+to the base list with your query still typed and without a second CLI call, so
+opening the wrong base costs one key rather than a cancel and a restart. It is
+bound only when you arrived from the base picker; `require("insight.bases.picker")
+.rows(...)` called directly has nowhere to go back to and says so by leaving the
+results title alone.
 
 Typing filters on the whole record, including attributes the line has no room
 to show. The right pane lists every attribute, then the note itself below a rule.
@@ -108,7 +116,7 @@ choice stable when a column is dragged in the app.
 | `cli.lua` | argv construction, JSON parsing, failure messages, `vim.system` calls |
 | `entry.lua` | column choice, truncation, alignment, the entry_maker |
 | `preview.lua` | the attribute pane |
-| `picker.lua` | both pickers, wired together |
+| `picker.lua` | both pickers, wired together, and the path back |
 | `init.lua` | config, vault resolution, `open()` |
 | `../../../plugin/bases.lua` | `:Bases` and `<leader>ob` |
 
@@ -125,7 +133,9 @@ and the later `config` wins, which would silently replace that file's setup.
 just test        # from ~/.config/nvim
 ```
 
-62 specs under `tests/bases/`, run headlessly against plenary.
+68 specs under `tests/bases/`, run headlessly against plenary. `picker_spec.lua`
+drives telescope for real with the CLI stubbed, so the navigation itself is
+covered rather than only the pure helpers around it.
 
 ## Known gaps
 

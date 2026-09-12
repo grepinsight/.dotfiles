@@ -13,6 +13,8 @@ local config = vim.fn.fnamemodify(this, ":p:h:h")
 
 vim.opt.runtimepath:prepend(config)
 vim.opt.runtimepath:prepend(vim.fn.stdpath("data") .. "/lazy/plenary.nvim")
+-- The picker spec drives telescope for real; it opens fine headlessly.
+vim.opt.runtimepath:prepend(vim.fn.stdpath("data") .. "/lazy/telescope.nvim")
 
 -- `--noplugin` skips every plugin/ directory, plenary's included, so the
 -- :PlenaryBustedDirectory command would not exist. Source just that one.
