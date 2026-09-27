@@ -14,3 +14,11 @@ matches:
 
   # `well` intensifies participles (`well known`, `well written`), not plain adjectives.
   - {trigger: "well legible", replace: "legible", word: true}
+
+  # The idiom takes `for`: an area where improvement is still possible. `of` reads as the
+  # improvement already happening. Number is left alone, so `an area` and `areas` both survive.
+  - {trigger: "area of improvement", replace: "area for improvement", word: true}
+  - {trigger: "areas of improvement", replace: "areas for improvement", word: true}
+
+  # `one of` picks from a known set, and a bare plural cannot follow it.
+  - {trigger: "one of steps", replace: "one of the steps", word: true}
