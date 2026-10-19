@@ -26,3 +26,6 @@ matches:
   # A plural subject after `there` takes `are`; the closed compound `screenshots` is the standard spelling.
   - {trigger: "there is no screen shots", replace: "there are no screenshots", word: true}
   - {trigger: "there is no screenshots", replace: "there are no screenshots", word: true}
+
+  # `explicit` opens on a vowel sound, so the article is `an`; the drill list's most frequent slip (63 instances).
+  - {trigger: "a explicit", replace: "an explicit", word: true}
