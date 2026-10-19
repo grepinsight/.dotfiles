@@ -22,3 +22,7 @@ matches:
 
   # `one of` picks from a known set, and a bare plural cannot follow it.
   - {trigger: "one of steps", replace: "one of the steps", word: true}
+
+  # A plural subject after `there` takes `are`; the closed compound `screenshots` is the standard spelling.
+  - {trigger: "there is no screen shots", replace: "there are no screenshots", word: true}
+  - {trigger: "there is no screenshots", replace: "there are no screenshots", word: true}
