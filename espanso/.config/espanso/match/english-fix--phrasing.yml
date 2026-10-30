@@ -29,3 +29,6 @@ matches:
 
   # `explicit` opens on a vowel sound, so the article is `an`; the drill list's most frequent slip (63 instances).
   - {trigger: "a explicit", replace: "an explicit", word: true}
+
+  # `u` is chat shorthand for `you`; in prose `u are` always means `you're`.
+  - {trigger: "u are", replace: "you're", word: true, propagate_case: true}
