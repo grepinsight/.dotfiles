@@ -51,3 +51,7 @@ matches:
 
   # --- camelCase target, propagate_case omitted so the capitalisation survives ---
   - {trigger: "weeekstart", replace: "weekStart", word: true}
+  - {trigger: "ascci", replace: "ASCII", word: true}
+
+  # Not a word in any language I type; coffee takes double f and double e.
+  - {trigger: "cofee", replace: "coffee", word: true}
