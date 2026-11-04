@@ -1,0 +1,50 @@
+# english-fix--articles.yml
+#
+# `a` typed before a vowel-sound noun. 97 rows in the English Fix Log (May to November
+# 2026) are this exact slip: the article was chosen correctly, only its sound form was
+# wrong. Same gate as the sibling files: each trigger is a dead string, never correct in
+# any register, so it is safe to replace without context. Nouns that start with a vowel
+# letter but a consonant sound (`a unique`, `a user`, `a URL`, `a one-off`) are
+# deliberately absent, and so are strings that are correct somewhere (`a ERD` is not,
+# but `a E` could be a label).
+
+matches:
+  - {trigger: "a input", replace: "an input", word: true, propagate_case: true}
+  - {trigger: "a image", replace: "an image", word: true, propagate_case: true}
+  - {trigger: "a array", replace: "an array", word: true, propagate_case: true}
+  - {trigger: "a api", replace: "an API", word: true, propagate_case: true}
+  - {trigger: "a svg", replace: "an SVG", word: true, propagate_case: true}
+  - {trigger: "a erd", replace: "an ERD", word: true, propagate_case: true}
+  - {trigger: "a mvp", replace: "an MVP", word: true, propagate_case: true}
+  - {trigger: "a llm", replace: "an LLM", word: true, propagate_case: true}
+  - {trigger: "a sdk", replace: "an SDK", word: true, propagate_case: true}
+  - {trigger: "a html", replace: "an HTML", word: true, propagate_case: true}
+  - {trigger: "a ios", replace: "an iOS", word: true, propagate_case: true}
+  - {trigger: "a evergreen", replace: "an evergreen", word: true, propagate_case: true}
+  - {trigger: "a interactive", replace: "an interactive", word: true, propagate_case: true}
+  - {trigger: "a appropriate", replace: "an appropriate", word: true, propagate_case: true}
+  - {trigger: "a actual", replace: "an actual", word: true, propagate_case: true}
+  - {trigger: "a optional", replace: "an optional", word: true, propagate_case: true}
+  - {trigger: "a official", replace: "an official", word: true, propagate_case: true}
+  - {trigger: "a additional", replace: "an additional", word: true, propagate_case: true}
+  - {trigger: "a extra", replace: "an extra", word: true, propagate_case: true}
+  - {trigger: "a easy", replace: "an easy", word: true, propagate_case: true}
+  - {trigger: "a example", replace: "an example", word: true, propagate_case: true}
+  - {trigger: "a email", replace: "an email", word: true, propagate_case: true}
+  - {trigger: "a error", replace: "an error", word: true, propagate_case: true}
+  - {trigger: "a option", replace: "an option", word: true, propagate_case: true}
+  - {trigger: "a app", replace: "an app", word: true, propagate_case: true}
+  - {trigger: "a agent", replace: "an agent", word: true, propagate_case: true}
+  - {trigger: "a animation", replace: "an animation", word: true, propagate_case: true}
+  - {trigger: "a index", replace: "an index", word: true, propagate_case: true}
+  - {trigger: "a idea", replace: "an idea", word: true, propagate_case: true}
+  - {trigger: "a issue", replace: "an issue", word: true, propagate_case: true}
+  - {trigger: "a outline", replace: "an outline", word: true, propagate_case: true}
+  - {trigger: "a overview", replace: "an overview", word: true, propagate_case: true}
+  - {trigger: "a update", replace: "an update", word: true, propagate_case: true}
+  - {trigger: "a upgrade", replace: "an upgrade", word: true, propagate_case: true}
+  - {trigger: "a hour", replace: "an hour", word: true, propagate_case: true}
+  - {trigger: "an short", replace: "a short", word: true, propagate_case: true}
+  - {trigger: "an plugin", replace: "a plugin", word: true, propagate_case: true}
+  - {trigger: "an subagent", replace: "a subagent", word: true, propagate_case: true}
+  - {trigger: "an circle", replace: "a circle", word: true, propagate_case: true}
