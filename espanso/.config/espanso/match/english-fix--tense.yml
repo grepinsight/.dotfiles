@@ -9,3 +9,15 @@ matches:
     replace: "have given"
     word: true
     propagate_case: true
+  - trigger: "why is it sounds"
+    replace: "why does it sound"
+    word: true
+    propagate_case: true
+  - trigger: "having to scanning"
+    replace: "having to scan"
+    word: true
+    propagate_case: true
+  - trigger: "has not being updated"
+    replace: "has not been updated"
+    word: true
+    propagate_case: true

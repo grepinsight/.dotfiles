@@ -69,3 +69,40 @@ matches:
     replace: "start from"
     word: true
     propagate_case: true
+  - trigger: "how do they look like"
+    replace: "what do they look like"
+    word: true
+    propagate_case: true
+  - trigger: "how does it look like"
+    replace: "what does it look like"
+    word: true
+    propagate_case: true
+  - trigger: "with the risk of"
+    replace: "at the risk of"
+    word: true
+    propagate_case: true
+  - trigger: "if not done so already"
+    replace: "if not already done"
+    word: true
+    propagate_case: true
+
+  - trigger: "make it properly work"
+    replace: "make it work properly"
+    word: true
+    propagate_case: true
+  - trigger: "and etc"
+    replace: "etc"
+    word: true
+    propagate_case: true
+  - trigger: "kinda of"
+    replace: "kind of"
+    word: true
+    propagate_case: true
+  - trigger: "widenet"
+    replace: "wide net"
+    word: true
+    propagate_case: true
+  - trigger: "have another agent to"
+    replace: "have another agent"
+    word: true
+    propagate_case: true

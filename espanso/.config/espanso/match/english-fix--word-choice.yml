@@ -29,3 +29,7 @@ matches:
     replace: "clean-rooming"
     word: true
     propagate_case: true
+  - trigger: "if there are worth"
+    replace: "whether they are worth"
+    word: true
+    propagate_case: true
