@@ -33,6 +33,39 @@ describe("plugins.lsp.copilot_gate.is_blocked", function()
     assert.is_true(gate.is_blocked(buffer("/tmp/project/.envrc", "envrc")))
   end)
 
+  it("blocks a snowflake connections.toml", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/home/.snowflake/connections.toml", "toml")))
+  end)
+
+  it("blocks connections.toml outside ~/.snowflake", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/project/connections.toml", "toml")))
+  end)
+
+  it("blocks any file under a .snowflake directory", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/home/.snowflake/config.toml", "toml")))
+  end)
+
+  it("blocks an extensionless config file (ssh, aws, kube)", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/home/.ssh/config", "sshconfig")))
+  end)
+
+  it("blocks an aws credentials file", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/home/.aws/credentials", "")))
+  end)
+
+  it("blocks .netrc and .pgpass", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/home/.netrc", "netrc")))
+    assert.is_true(gate.is_blocked(buffer("/tmp/home/.pgpass", "")))
+  end)
+
+  it("blocks a *.secret file", function()
+    assert.is_true(gate.is_blocked(buffer("/tmp/project/api.secret", "")))
+  end)
+
+  it("allows config.py, which only shares the stem", function()
+    assert.is_false(gate.is_blocked(buffer("/tmp/project/config.py", "python")))
+  end)
+
   it("allows a python file", function()
     assert.is_false(gate.is_blocked(buffer("/tmp/project/main.py", "python")))
   end)
