@@ -3770,3 +3770,11 @@ matches:
     replace: "there are"
     word: true
     propagate_case: true
+  - trigger: "shoulud"
+    replace: "should"
+    word: true
+    propagate_case: true
+  - trigger: "ssistance"
+    replace: "assistance"
+    word: true
+    propagate_case: true
