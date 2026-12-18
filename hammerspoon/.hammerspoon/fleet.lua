@@ -25,6 +25,9 @@
 --           dim, minimize, bigger, smaller, reset, and
 --           font&size=16&name=Menlo. Lets Raycast, a Stream Deck, or any
 --           `open -g` caller drive the panel without a CLI.
+--           hammerspoon://fleet?action=focus&pane=w4F:p1 shows that herdr
+--           pane's tab and brings kitty to the front, so a link in a message
+--           jumps to the agent.
 --
 -- Stopping is reversible: a background agent goes through `claude stop` and
 -- reopens with `claude attach`, an interactive session gets SIGTERM and reopens
@@ -41,6 +44,9 @@ local M = {}
 
 local PYTHON = "/usr/bin/python3"
 local SCRIPT = hs.configdir .. "/claude-fleet"
+local HERDR_CANDIDATES = { "/opt/homebrew/bin/herdr", "/usr/local/bin/herdr" }
+local HERDR_PANE = "^w%w+:p%w+$" -- a herdr pane id, e.g. w4F:p1
+local TERMINAL_APP = "kitty"
 local CACHE_DIR = (os.getenv("HOME") or "") .. "/.cache/claude-fleet"
 local UI_STATE = CACHE_DIR .. "/ui.json"
 local HEARTBEAT = CACHE_DIR .. "/heartbeat.json"
@@ -945,6 +951,46 @@ function M.start()
   M.refresh()
 end
 
+-- Show the herdr tab that holds `pane` and bring the terminal forward. The pane
+-- id comes from a URL anyone could craft, so it must look like a pane id, and it
+-- reaches herdr as one argv item, never through a shell.
+function M.focusPane(pane)
+  if type(pane) ~= "string" or not pane:match(HERDR_PANE) then
+    hs.alert.show("fleet: focus needs pane=<herdr pane id like w4F:p1>", 3)
+    return
+  end
+  local herdr
+  for _, path in ipairs(HERDR_CANDIDATES) do
+    if hs.fs.attributes(path) then
+      herdr = path
+      break
+    end
+  end
+  if not herdr then
+    hs.alert.show("fleet: herdr is not installed", 3)
+    return
+  end
+  hs.task
+    .new(herdr, function(code, out, err)
+      local ok, data = pcall(hs.json.decode, out or "")
+      local p = ok and data and data.result and data.result.pane
+      if code ~= 0 or not p or not p.tab_id then
+        hs.alert.show("fleet: no herdr pane " .. pane .. " (" .. ((err ~= "" and err) or "not found") .. ")", 3)
+        return
+      end
+      hs.task
+        .new(herdr, function(code2, _, err2)
+          if code2 ~= 0 then
+            hs.alert.show("fleet: herdr tab focus " .. p.tab_id .. " failed: " .. (err2 or ""), 3)
+            return
+          end
+          hs.application.launchOrFocus(TERMINAL_APP)
+        end, { "tab", "focus", p.tab_id })
+        :start()
+    end, { "pane", "get", pane })
+    :start()
+end
+
 -- One bind with an `action` parameter rather than seven separate event names,
 -- so adding an action does not mean registering another URL.
 hs.urlevent.bind("fleet", function(_, params)
@@ -976,6 +1022,8 @@ hs.urlevent.bind("fleet", function(_, params)
     end
   elseif action == "reset" then
     M.resetPosition()
+  elseif action == "focus" then
+    M.focusPane(params.pane)
   else
     hs.alert.show("fleet: unknown action '" .. tostring(action) .. "'", 3)
   end
