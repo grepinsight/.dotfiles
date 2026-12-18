@@ -114,3 +114,67 @@ matches:
     replace: "an installed"
     word: true
     propagate_case: true
+  - trigger: "a ability"
+    replace: "an ability"
+    word: true
+    propagate_case: true
+  - trigger: "a ontology"
+    replace: "an ontology"
+    word: true
+    propagate_case: true
+  - trigger: "a IT"
+    replace: "an IT"
+    word: true
+    propagate_case: true
+  - trigger: "a interactive"
+    replace: "an interactive"
+    word: true
+    propagate_case: true
+  - trigger: "a update"
+    replace: "an update"
+    word: true
+    propagate_case: true
+  - trigger: "the our"
+    replace: "our"
+    word: true
+    propagate_case: true
+
+  # "evergreen" starts with a vowel sound; "a evergreen" is never correct.
+  - trigger: "a evergreen"
+    replace: "an evergreen"
+    word: true
+    propagate_case: true
+  # "OAuth" starts with a vowel sound; "a oauth" is never correct.
+  - trigger: "a oauth"
+    replace: "an OAuth"
+    word: true
+    propagate_case: true
+
+  - trigger: "for last two weeks"
+    replace: "for the last two weeks"
+    word: true
+    propagate_case: true
+  - trigger: "next to search bar"
+    replace: "next to the search bar"
+    word: true
+    propagate_case: true
+  - trigger: "a agent"
+    replace: "an agent"
+    word: true
+    propagate_case: true
+  - trigger: "have accompanying skill"
+    replace: "have an accompanying skill"
+    word: true
+    propagate_case: true
+  - trigger: "a interesting"
+    replace: "an interesting"
+    word: true
+    propagate_case: true
+  - trigger: "a issue"
+    replace: "an issue"
+    word: true
+    propagate_case: true
+  - trigger: "such a AI"
+    replace: "such an AI"
+    word: true
+    propagate_case: true

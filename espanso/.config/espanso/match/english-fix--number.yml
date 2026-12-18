@@ -34,3 +34,15 @@ matches:
     replace: "their health"
     word: true
     propagate_case: true
+  - trigger: "less joins"
+    replace: "fewer joins"
+    word: true
+    propagate_case: true
+  - trigger: "jargons"
+    replace: "jargon"
+    word: true
+    propagate_case: true
+  - trigger: "are the search query"
+    replace: "are the search queries"
+    word: true
+    propagate_case: true

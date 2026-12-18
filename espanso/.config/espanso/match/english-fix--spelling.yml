@@ -2654,3 +2654,1119 @@ matches:
     replace: "bare-bones"
     word: true
     propagate_case: true
+  - trigger: "aswked"
+    replace: "asked"
+    word: true
+    propagate_case: true
+  - trigger: "minitbatch"
+    replace: "minibatch"
+    word: true
+    propagate_case: true
+  - trigger: "mentionied"
+    replace: "mentioned"
+    word: true
+    propagate_case: true
+  - trigger: "seemlessly"
+    replace: "seamlessly"
+    word: true
+    propagate_case: true
+  - trigger: "seemless"
+    replace: "seamless"
+    word: true
+    propagate_case: true
+  - trigger: "yestreday"
+    replace: "yesterday"
+    word: true
+    propagate_case: true
+  - trigger: "mkdcos"
+    replace: "mkdocs"
+    word: true
+    propagate_case: true
+  - trigger: "knwo"
+    replace: "know"
+    word: true
+    propagate_case: true
+  - trigger: "bweteen"
+    replace: "between"
+    word: true
+    propagate_case: true
+  - trigger: "differene"
+    replace: "difference"
+    word: true
+    propagate_case: true
+  - trigger: "relatd"
+    replace: "related"
+    word: true
+    propagate_case: true
+  - trigger: "bbecause"
+    replace: "because"
+    word: true
+    propagate_case: true
+  - trigger: "incremementally"
+    replace: "incrementally"
+    word: true
+    propagate_case: true
+  - trigger: "syned"
+    replace: "synced"
+    word: true
+    propagate_case: true
+  - trigger: "sanything"
+    replace: "anything"
+    word: true
+    propagate_case: true
+  - trigger: "editting"
+    replace: "editing"
+    word: true
+    propagate_case: true
+  - trigger: "continoulsly"
+    replace: "continuously"
+    word: true
+    propagate_case: true
+  - trigger: "profund"
+    replace: "profound"
+    word: true
+    propagate_case: true
+  - trigger: "note fore"
+    replace: "note for"
+    word: true
+    propagate_case: true
+  - trigger: "notes fore"
+    replace: "notes for"
+    word: true
+    propagate_case: true
+  - trigger: "flledge"
+    replace: "fledged"
+    word: true
+    propagate_case: true
+  - trigger: "oens"
+    replace: "ones"
+    word: true
+    propagate_case: true
+  - trigger: "ineed"
+    replace: "I need"
+    word: true
+    propagate_case: true
+  - trigger: "lot of of"
+    replace: "lot of"
+    word: true
+    propagate_case: true
+  - trigger: "sub projects"
+    replace: "subprojects"
+    word: true
+    propagate_case: true
+  - trigger: "sfind"
+    replace: "find"
+    word: true
+    propagate_case: true
+  - trigger: "runnnig"
+    replace: "running"
+    word: true
+    propagate_case: true
+  - trigger: "alos"
+    replace: "also"
+    word: true
+    propagate_case: true
+  - trigger: "interporlation"
+    replace: "interpolation"
+    word: true
+    propagate_case: true
+  - trigger: "trips me oup"
+    replace: "trips me up"
+    word: true
+    propagate_case: true
+  - trigger: "exchangebaility"
+    replace: "exchangeability"
+    word: true
+    propagate_case: true
+  - trigger: "sensitivty"
+    replace: "sensitivity"
+    word: true
+    propagate_case: true
+  - trigger: "infrom"
+    replace: "inform"
+    word: true
+    propagate_case: true
+  - trigger: "iscussing"
+    replace: "discussing"
+    word: true
+    propagate_case: true
+  - trigger: "liine"
+    replace: "line"
+    word: true
+    propagate_case: true
+  - trigger: "eexclusive"
+    replace: "exclusive"
+    word: true
+    propagate_case: true
+  - trigger: "ithin"
+    replace: "I think"
+    word: true
+    propagate_case: true
+  - trigger: "hiw"
+    replace: "how"
+    word: true
+    propagate_case: true
+  - trigger: "reules"
+    replace: "rules"
+    word: true
+    propagate_case: true
+  - trigger: "contraints"
+    replace: "constraints"
+    word: true
+    propagate_case: true
+  - trigger: "dumy"
+    replace: "dummy"
+    word: true
+    propagate_case: true
+  - trigger: "souce"
+    replace: "source"
+    word: true
+    propagate_case: true
+  - trigger: "shinanigans"
+    replace: "shenanigans"
+    word: true
+    propagate_case: true
+  - trigger: "shhould"
+    replace: "should"
+    word: true
+    propagate_case: true
+  - trigger: "lcoally"
+    replace: "locally"
+    word: true
+    propagate_case: true
+  - trigger: "full fledged"
+    replace: "full-fledged"
+    word: true
+    propagate_case: true
+  - trigger: "shoul donly"
+    replace: "should only"
+    word: true
+    propagate_case: true
+  - trigger: "assummed"
+    replace: "assumed"
+    word: true
+    propagate_case: true
+  - trigger: "infered"
+    replace: "inferred"
+    word: true
+    propagate_case: true
+  - trigger: "incidients"
+    replace: "incidents"
+    word: true
+    propagate_case: true
+  - trigger: "usinp"
+    replace: "using"
+    word: true
+    propagate_case: true
+  - trigger: "feell"
+    replace: "feel"
+    word: true
+    propagate_case: true
+  - trigger: "unncessarily"
+    replace: "unnecessarily"
+    word: true
+    propagate_case: true
+  - trigger: "gov over"
+    replace: "go over"
+    word: true
+    propagate_case: true
+  - trigger: "wthings"
+    replace: "things"
+    word: true
+    propagate_case: true
+  - trigger: "inferered"
+    replace: "inferred"
+    word: true
+    propagate_case: true
+  - trigger: "wnat"
+    replace: "want"
+    word: true
+    propagate_case: true
+  - trigger: "everthing"
+    replace: "everything"
+    word: true
+    propagate_case: true
+  - trigger: "tahts"
+    replace: "that's"
+    word: true
+    propagate_case: true
+  - trigger: "usinig"
+    replace: "using"
+    word: true
+    propagate_case: true
+  - trigger: "eman"
+    replace: "mean"
+    word: true
+    propagate_case: true
+  - trigger: "arleady"
+    replace: "already"
+    word: true
+    propagate_case: true
+  - trigger: "havea"
+    replace: "have a"
+    word: true
+    propagate_case: true
+  - trigger: "gradiosly"
+    replace: "grandiosely"
+    word: true
+    propagate_case: true
+  - trigger: "trouble shooting"
+    replace: "troubleshooting"
+    word: true
+    propagate_case: true
+  - trigger: "prefessional"
+    replace: "professional"
+    word: true
+    propagate_case: true
+
+  - trigger: "revewer"
+    replace: "reviewer"
+    word: true
+    propagate_case: true
+  - trigger: "metero"
+    replace: "meteor"
+    word: true
+    propagate_case: true
+  - trigger: "ane"
+    replace: "and"
+    word: true
+    propagate_case: true
+  - trigger: "situataion"
+    replace: "situation"
+    word: true
+    propagate_case: true
+
+  - trigger: "readgent"
+    replace: "reagent"
+    word: true
+    propagate_case: true
+  - trigger: "nothinbg"
+    replace: "nothing"
+    word: true
+    propagate_case: true
+  - trigger: "agumentation"
+    replace: "augmentation"
+    word: true
+    propagate_case: true
+  - trigger: "appropraiate"
+    replace: "appropriate"
+    word: true
+    propagate_case: true
+  - trigger: "tihs"
+    replace: "this"
+    word: true
+    propagate_case: true
+  - trigger: "asingle"
+    replace: "a single"
+    word: true
+    propagate_case: true
+  - trigger: "and and"
+    replace: "and"
+    word: true
+    propagate_case: true
+  - trigger: "use use"
+    replace: "use"
+    word: true
+    propagate_case: true
+
+  - trigger: "naitive"
+    replace: "native"
+    word: true
+    propagate_case: true
+
+  - trigger: "interactivitiy"
+    replace: "interactivity"
+    word: true
+    propagate_case: true
+
+  - trigger: "socre"
+    replace: "score"
+    word: true
+    propagate_case: true
+
+  - trigger: "msising"
+    replace: "missing"
+    word: true
+    propagate_case: true
+  - trigger: "wrogn"
+    replace: "wrong"
+    word: true
+    propagate_case: true
+
+  - trigger: "poper"
+    replace: "proper"
+    word: true
+    propagate_case: true
+
+  - trigger: "innotation"
+    replace: "innovation"
+    word: true
+    propagate_case: true
+
+  - trigger: "phsyical"
+    replace: "physical"
+    word: true
+    propagate_case: true
+
+  - trigger: "moultiple"
+    replace: "multiple"
+    word: true
+    propagate_case: true
+  - trigger: "mostl"
+    replace: "mostly"
+    word: true
+    propagate_case: true
+  - trigger: "reveiewer"
+    replace: "reviewer"
+    word: true
+    propagate_case: true
+  - trigger: "drfaft"
+    replace: "draft"
+    word: true
+    propagate_case: true
+  - trigger: "mdoel"
+    replace: "model"
+    word: true
+    propagate_case: true
+  - trigger: "opent"
+    replace: "open"
+    word: true
+    propagate_case: true
+
+  - trigger: "ahngs"
+    replace: "hangs"
+    word: true
+    propagate_case: true
+
+  - trigger: "ontoloigy"
+    replace: "ontology"
+    word: true
+    propagate_case: true
+  - trigger: "wroking"
+    replace: "working"
+    word: true
+    propagate_case: true
+  - trigger: "suers"
+    replace: "users"
+    word: true
+    propagate_case: true
+  - trigger: "re review"
+    replace: "re-review"
+    word: true
+    propagate_case: true
+  - trigger: "memroy"
+    replace: "memory"
+    word: true
+    propagate_case: true
+  - trigger: "smenatic"
+    replace: "semantic"
+    word: true
+    propagate_case: true
+  - trigger: "welse"
+    replace: "else"
+    word: true
+    propagate_case: true
+  - trigger: "diffrence"
+    replace: "difference"
+    word: true
+    propagate_case: true
+  - trigger: "distiguish"
+    replace: "distinguish"
+    word: true
+    propagate_case: true
+
+  - trigger: "begining"
+    replace: "beginning"
+    word: true
+    propagate_case: true
+  - trigger: "configuraiton"
+    replace: "configuration"
+    word: true
+    propagate_case: true
+  - trigger: "knoww"
+    replace: "know"
+    word: true
+    propagate_case: true
+  - trigger: "questiona"
+    replace: "question"
+    word: true
+    propagate_case: true
+  - trigger: "groupging"
+    replace: "grouping"
+    word: true
+    propagate_case: true
+  - trigger: "intersts"
+    replace: "interests"
+    word: true
+    propagate_case: true
+  - trigger: "semnatic"
+    replace: "semantic"
+    word: true
+    propagate_case: true
+  - trigger: "weither"
+    replace: "whether"
+    word: true
+    propagate_case: true
+  - trigger: "verisons"
+    replace: "versions"
+    word: true
+    propagate_case: true
+  - trigger: "deparatments"
+    replace: "departments"
+    word: true
+    propagate_case: true
+  - trigger: "enitty"
+    replace: "entity"
+    word: true
+    propagate_case: true
+  - trigger: "chekc"
+    replace: "check"
+    word: true
+    propagate_case: true
+
+  # "evergreen" is one word; "ever green note" is never correct.
+  - trigger: "ever green note"
+    replace: "evergreen note"
+    word: true
+    propagate_case: true
+
+  # "intensitity" is not a word.
+  - trigger: "intensitity"
+    replace: "intensity"
+    word: true
+    propagate_case: true
+  - trigger: "cnent"
+    replace: "content"
+    word: true
+    propagate_case: true
+  - trigger: "disginuish"
+    replace: "distinguish"
+    word: true
+    propagate_case: true
+  - trigger: "copmact"
+    replace: "compact"
+    word: true
+    propagate_case: true
+  - trigger: "inadveratntly"
+    replace: "inadvertently"
+    word: true
+    propagate_case: true
+  - trigger: "fuure"
+    replace: "future"
+    word: true
+    propagate_case: true
+  - trigger: "sheild"
+    replace: "shield"
+    word: true
+    propagate_case: true
+  - trigger: "gorup"
+    replace: "group"
+    word: true
+    propagate_case: true
+
+  - trigger: "ono idea"
+    replace: "no idea"
+    word: true
+    propagate_case: true
+  - trigger: "exsiting"
+    replace: "existing"
+    word: true
+    propagate_case: true
+  - trigger: "functinalities"
+    replace: "functionalities"
+    word: true
+    propagate_case: true
+  - trigger: "probaly"
+    replace: "probably"
+    word: true
+    propagate_case: true
+  - trigger: "partitoning"
+    replace: "partitioning"
+    word: true
+    propagate_case: true
+  - trigger: "dadd"
+    replace: "add"
+    word: true
+    propagate_case: true
+  - trigger: "commebts"
+    replace: "comments"
+    word: true
+    propagate_case: true
+  - trigger: "gthat"
+    replace: "that"
+    word: true
+    propagate_case: true
+  - trigger: "whawhat's"
+    replace: "what's"
+    word: true
+    propagate_case: true
+  - trigger: "sematic"
+    replace: "semantic"
+    word: true
+    propagate_case: true
+  - trigger: "mmergeable"
+    replace: "mergeable"
+    word: true
+    propagate_case: true
+  - trigger: "clnical"
+    replace: "clinical"
+    word: true
+    propagate_case: true
+
+  - trigger: "comapring"
+    replace: "comparing"
+    word: true
+    propagate_case: true
+
+  - trigger: "motivaton"
+    replace: "motivation"
+    word: true
+    propagate_case: true
+
+  - trigger: "runned"
+    replace: "run"
+    word: true
+    propagate_case: true
+
+  - trigger: "let's let's"
+    replace: "let's"
+    word: true
+    propagate_case: true
+
+  - trigger: "taks"
+    replace: "takes"
+    word: true
+    propagate_case: true
+
+  - trigger: "sleight deck"
+    replace: "slide deck"
+    word: true
+    propagate_case: true
+  - trigger: "introudcing"
+    replace: "introducing"
+    word: true
+    propagate_case: true
+  - trigger: "need ot"
+    replace: "need to"
+    word: true
+    propagate_case: true
+
+  - trigger: "pbulish"
+    replace: "publish"
+    word: true
+    propagate_case: true
+
+  - trigger: "contirbute"
+    replace: "contribute"
+    word: true
+    propagate_case: true
+
+  - trigger: "presetntations"
+    replace: "presentations"
+    word: true
+    propagate_case: true
+
+  - trigger: "beore"
+    replace: "before"
+    word: true
+    propagate_case: true
+
+  - trigger: "kebob-case"
+    replace: "kebab-case"
+    word: true
+    propagate_case: true
+
+  - trigger: "snowfalke"
+    replace: "snowflake"
+    word: true
+    propagate_case: true
+
+  - trigger: "mnd"
+    replace: "mind"
+    word: true
+    propagate_case: true
+  - trigger: "assing"
+    replace: "assign"
+    word: true
+    propagate_case: true
+  - trigger: "funnilly"
+    replace: "funnily"
+    word: true
+    propagate_case: true
+  - trigger: "ol'd"
+    replace: "ol'"
+    word: true
+    propagate_case: true
+  - trigger: "pateint"
+    replace: "patient"
+    word: true
+    propagate_case: true
+  - trigger: "chceck"
+    replace: "check"
+    word: true
+    propagate_case: true
+  - trigger: "fasion"
+    replace: "fashion"
+    word: true
+    propagate_case: true
+  - trigger: "whenver"
+    replace: "whenever"
+    word: true
+    propagate_case: true
+  - trigger: "talkabout"
+    replace: "talk about"
+    word: true
+    propagate_case: true
+  - trigger: "hagnging"
+    replace: "hanging"
+    word: true
+    propagate_case: true
+  - trigger: "wating"
+    replace: "waiting"
+    word: true
+    propagate_case: true
+  - trigger: "wworking"
+    replace: "working"
+    word: true
+    propagate_case: true
+  - trigger: "interepret"
+    replace: "interpret"
+    word: true
+    propagate_case: true
+  - trigger: "agnets"
+    replace: "agents"
+    word: true
+    propagate_case: true
+  - trigger: "minite"
+    replace: "minute"
+    word: true
+    propagate_case: true
+  - trigger: "ession"
+    replace: "session"
+    word: true
+    propagate_case: true
+  - trigger: "tihng"
+    replace: "thing"
+    word: true
+    propagate_case: true
+  - trigger: "temporility"
+    replace: "temporarily"
+    word: true
+    propagate_case: true
+  - trigger: "comand"
+    replace: "command"
+    word: true
+    propagate_case: true
+  - trigger: "runcated"
+    replace: "truncated"
+    word: true
+    propagate_case: true
+  - trigger: "duirng"
+    replace: "during"
+    word: true
+    propagate_case: true
+  - trigger: "autonomity"
+    replace: "autonomy"
+    word: true
+    propagate_case: true
+  - trigger: "execue"
+    replace: "execute"
+    word: true
+    propagate_case: true
+  - trigger: "commnet"
+    replace: "comment"
+    word: true
+    propagate_case: true
+  - trigger: "narratievs"
+    replace: "narratives"
+    word: true
+    propagate_case: true
+  - trigger: "buisness"
+    replace: "business"
+    word: true
+    propagate_case: true
+  - trigger: "aobut"
+    replace: "about"
+    word: true
+    propagate_case: true
+  - trigger: "ove rmost"
+    replace: "over most"
+    word: true
+    propagate_case: true
+  - trigger: "rememver"
+    replace: "remember"
+    word: true
+    propagate_case: true
+  - trigger: "steick"
+    replace: "sticky"
+    word: true
+    propagate_case: true
+  - trigger: "deconvlution"
+    replace: "deconvolution"
+    word: true
+    propagate_case: true
+  - trigger: "activitieis"
+    replace: "activities"
+    word: true
+    propagate_case: true
+  - trigger: "iteractively"
+    replace: "iteratively"
+    word: true
+    propagate_case: true
+  - trigger: "vendiagram"
+    replace: "Venn diagram"
+    word: true
+    propagate_case: true
+  - trigger: "grpahs"
+    replace: "graphs"
+    word: true
+    propagate_case: true
+  - trigger: "verlaps"
+    replace: "overlaps"
+    word: true
+    propagate_case: true
+  - trigger: "entitty"
+    replace: "entity"
+    word: true
+    propagate_case: true
+  - trigger: "tehcnical"
+    replace: "technical"
+    word: true
+    propagate_case: true
+  - trigger: "diagramm"
+    replace: "diagram"
+    word: true
+    propagate_case: true
+
+  - trigger: "haec"
+    replace: "have"
+    word: true
+    propagate_case: true
+
+  - trigger: "meen"
+    replace: "mean"
+    word: true
+    propagate_case: true
+
+  - trigger: "scanvger"
+    replace: "scavenger"
+    word: true
+    propagate_case: true
+
+  - trigger: "programmaticallly"
+    replace: "programmatically"
+    word: true
+    propagate_case: true
+
+  - trigger: "looing"
+    replace: "looking"
+    word: true
+    propagate_case: true
+
+  - trigger: "tehnical"
+    replace: "technical"
+    word: true
+    propagate_case: true
+
+  - trigger: "efficeintly"
+    replace: "efficiently"
+    word: true
+    propagate_case: true
+
+  - trigger: "beaurarcracy"
+    replace: "bureaucracy"
+    word: true
+    propagate_case: true
+
+  - trigger: "distintion"
+    replace: "distinction"
+    word: true
+    propagate_case: true
+
+  - trigger: "higehr"
+    replace: "higher"
+    word: true
+    propagate_case: true
+
+  - trigger: "pipelinee"
+    replace: "pipeline"
+    word: true
+    propagate_case: true
+
+  - trigger: "comrephrensive"
+    replace: "comprehensive"
+    word: true
+    propagate_case: true
+
+  - trigger: "everythings is"
+    replace: "everything is"
+    word: true
+    propagate_case: true
+  - trigger: "alreadyu"
+    replace: "already"
+    word: true
+    propagate_case: true
+  - trigger: "acccount"
+    replace: "account"
+    word: true
+    propagate_case: true
+  - trigger: "tsend"
+    replace: "send"
+    word: true
+    propagate_case: true
+  - trigger: "arpoove"
+    replace: "approve"
+    word: true
+    propagate_case: true
+  - trigger: "profiole"
+    replace: "profile"
+    word: true
+    propagate_case: true
+  - trigger: "gfive"
+    replace: "give"
+    word: true
+    propagate_case: true
+  - trigger: "preemtively"
+    replace: "preemptively"
+    word: true
+    propagate_case: true
+  - trigger: "uppdate"
+    replace: "update"
+    word: true
+    propagate_case: true
+  - trigger: "aalso"
+    replace: "also"
+    word: true
+    propagate_case: true
+  - trigger: "trainingin"
+    replace: "training"
+    word: true
+    propagate_case: true
+  - trigger: "unnecsssary"
+    replace: "unnecessary"
+    word: true
+    propagate_case: true
+  - trigger: "playgroun"
+    replace: "playground"
+    word: true
+    propagate_case: true
+  - trigger: "gigytes"
+    replace: "gigabytes"
+    word: true
+    propagate_case: true
+  - trigger: "upt to date"
+    replace: "up to date"
+    word: true
+    propagate_case: true
+  - trigger: "orchesttrator"
+    replace: "orchestrator"
+    word: true
+    propagate_case: true
+  - trigger: "beging"
+    replace: "being"
+    word: true
+    propagate_case: true
+  - trigger: "too hard too read"
+    replace: "too hard to read"
+    word: true
+    propagate_case: true
+  - trigger: "iin"
+    replace: "in"
+    word: true
+    propagate_case: true
+  - trigger: "yoyurself"
+    replace: "yourself"
+    word: true
+    propagate_case: true
+  - trigger: "audeince"
+    replace: "audience"
+    word: true
+    propagate_case: true
+  - trigger: "oyou"
+    replace: "you"
+    word: true
+    propagate_case: true
+  - trigger: "dreaft"
+    replace: "draft"
+    word: true
+    propagate_case: true
+  - trigger: "deecomissioned"
+    replace: "decommissioned"
+    word: true
+    propagate_case: true
+  - trigger: "clickabble"
+    replace: "clickable"
+    word: true
+    propagate_case: true
+  - trigger: "cloncing"
+    replace: "cloning"
+    word: true
+    propagate_case: true
+  - trigger: "spawan"
+    replace: "spawn"
+    word: true
+    propagate_case: true
+  - trigger: "thatn"
+    replace: "than"
+    word: true
+    propagate_case: true
+  - trigger: "couldbe"
+    replace: "could be"
+    word: true
+    propagate_case: true
+  - trigger: "identifiy"
+    replace: "identify"
+    word: true
+    propagate_case: true
+  - trigger: "appliked"
+    replace: "applied"
+    word: true
+    propagate_case: true
+  - trigger: "notiication"
+    replace: "notification"
+    word: true
+    propagate_case: true
+  - trigger: "skilll"
+    replace: "skill"
+    word: true
+    propagate_case: true
+  - trigger: "heared"
+    replace: "heard"
+    word: true
+    propagate_case: true
+  - trigger: "snet"
+    replace: "sent"
+    word: true
+    propagate_case: true
+  - trigger: "new comers"
+    replace: "newcomers"
+    word: true
+    propagate_case: true
+  - trigger: "mananger"
+    replace: "manager"
+    word: true
+    propagate_case: true
+  - trigger: "notificstions"
+    replace: "notifications"
+    word: true
+    propagate_case: true
+  - trigger: "leveraing"
+    replace: "leveraging"
+    word: true
+    propagate_case: true
+  - trigger: "ipause"
+    replace: "pause"
+    word: true
+    propagate_case: true
+  - trigger: "orcehstrator"
+    replace: "orchestrator"
+    word: true
+    propagate_case: true
+  - trigger: "instead instead"
+    replace: "instead"
+    word: true
+    propagate_case: true
+  - trigger: "iinteractive"
+    replace: "interactive"
+    word: true
+    propagate_case: true
+  - trigger: "rihgt"
+    replace: "right"
+    word: true
+    propagate_case: true
+  - trigger: "the mock up"
+    replace: "the mockup"
+    word: true
+    propagate_case: true
+  - trigger: "respondi"
+    replace: "respond"
+    word: true
+    propagate_case: true
+  - trigger: "legay"
+    replace: "legacy"
+    word: true
+    propagate_case: true
+  - trigger: "clincial"
+    replace: "clinical"
+    word: true
+    propagate_case: true
+  - trigger: "hrror"
+    replace: "horror"
+    word: true
+    propagate_case: true
+  - trigger: "storry"
+    replace: "story"
+    word: true
+    propagate_case: true
+  - trigger: "eslse"
+    replace: "else"
+    word: true
+    propagate_case: true
+  - trigger: "presetnation"
+    replace: "presentation"
+    word: true
+    propagate_case: true
+  - trigger: "sldies"
+    replace: "slides"
+    word: true
+    propagate_case: true
+  - trigger: "cluade"
+    replace: "claude"
+    word: true
+    propagate_case: true
+  - trigger: "policys"
+    replace: "policies"
+    word: true
+    propagate_case: true
+  - trigger: "encounterd"
+    replace: "encountered"
+    word: true
+    propagate_case: true
+  - trigger: "painpoints"
+    replace: "pain points"
+    word: true
+    propagate_case: true
+  - trigger: "aother"
+    replace: "another"
+    word: true
+    propagate_case: true
+  - trigger: "ware house"
+    replace: "warehouse"
+    word: true
+    propagate_case: true
+  - trigger: "finshed"
+    replace: "finished"
+    word: true
+    propagate_case: true
+  - trigger: "obisidan"
+    replace: "obsidian"
+    word: true
+    propagate_case: true
+  - trigger: "row-base access"
+    replace: "row-based access"
+    word: true
+    propagate_case: true
+  - trigger: "smaples"
+    replace: "samples"
+    word: true
+    propagate_case: true
+  - trigger: "startegy"
+    replace: "strategy"
+    word: true
+    propagate_case: true
+  - trigger: "orchesttor"
+    replace: "orchestrator"
+    word: true
+    propagate_case: true
+  - trigger: "theexisting"
+    replace: "the existing"
+    word: true
+    propagate_case: true
+  - trigger: "at leadt"
+    replace: "at least"
+    word: true
+    propagate_case: true
+  - trigger: "ther are"
+    replace: "there are"
+    word: true
+    propagate_case: true
