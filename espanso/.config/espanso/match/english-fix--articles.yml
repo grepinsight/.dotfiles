@@ -1,14 +1,184 @@
-# english-fix--articles.yml
+# English fix autocorrect: articles.
 #
-# `a` typed before a vowel-sound noun. 97 rows in the English Fix Log (May to November
-# 2026) are this exact slip: the article was chosen correctly, only its sound form was
-# wrong. Same gate as the sibling files: each trigger is a dead string, never correct in
-# any register, so it is safe to replace without context. Nouns that start with a vowel
-# letter but a consonant sound (`a unique`, `a user`, `a URL`, `a one-off`) are
-# deliberately absent, and so are strings that are correct somewhere (`a ERD` is not,
-# but `a E` could be a label).
+# PUBLIC REPO. Generic English only, in the entries AND in these comments: no employer,
+# product, internal repo, person, host, filesystem path, or machine name.
+# Only article fixes where the wrong string is never correct in any context.
+# `word: true` is mandatory: without it "use cache" would fire inside "use cached".
 
 matches:
+  - trigger: "being outlier"
+    replace: "being an outlier"
+    word: true
+    propagate_case: true
+
+  - trigger: "is outlier"
+    replace: "is an outlier"
+    word: true
+    propagate_case: true
+
+  # Kept deliberately despite the risk below. Known false positive: "use cache
+  # headers", "use cache invalidation" and similar compounds are legitimate and will
+  # be rewritten too. Delete this entry if that bites.
+  - trigger: "use cache"
+    replace: "use a cache"
+    word: true
+    propagate_case: true
+  - trigger: "a alias"
+    replace: "an alias"
+    word: true
+    propagate_case: true
+  # Vowel-sound noun: "a" is never correct before it.
+  - trigger: "a eraser"
+    replace: "an eraser"
+    word: true
+    propagate_case: true
+
+  - trigger: "an permission"
+    replace: "a permission"
+    word: true
+    propagate_case: true
+
+  - trigger: "take sabbatical"
+    replace: "take a sabbatical"
+    word: true
+    propagate_case: true
+
+  # Singular countable noun only: "give me concise answers/feedback" needs no article.
+  - trigger: "give me concise draft"
+    replace: "give me a concise draft"
+    word: true
+    propagate_case: true
+
+  # "a" before a vowel sound; "a appropriate" is never correct.
+  - trigger: "a appropriate"
+    replace: "an appropriate"
+    word: true
+    propagate_case: true
+
+  # Determiner typed twice around a quantifier; "the all the" is never correct.
+  - trigger: "the all the"
+    replace: "all the"
+    word: true
+    propagate_case: true
+
+  # Fixed idiom "to the human eye"; the bare form is never correct.
+  - trigger: "invisible to human eye"
+    replace: "invisible to the human eye"
+    word: true
+    propagate_case: true
+
+  # Singular count noun with a vowel sound; "create evergreen note" is never correct.
+  - trigger: "create evergreen note"
+    replace: "create an evergreen note"
+    word: true
+    propagate_case: true
+
+  # Ethernet starts with a vowel sound; "a ethernet" is never correct.
+  - trigger: "a ethernet"
+    replace: "an ethernet"
+    word: true
+    propagate_case: true
+  - trigger: "am bit confused"
+    replace: "am a bit confused"
+    word: true
+    propagate_case: true
+  - trigger: "what's shortcut"
+    replace: "what's the shortcut"
+    word: true
+    propagate_case: true
+  - trigger: "a explainer"
+    replace: "an explainer"
+    word: true
+    propagate_case: true
+  - trigger: "add ability to"
+    replace: "add the ability to"
+    word: true
+    propagate_case: true
+  - trigger: "a official"
+    replace: "an official"
+    word: true
+    propagate_case: true
+  - trigger: "for long time"
+    replace: "for a long time"
+    word: true
+    propagate_case: true
+  - trigger: "a evil"
+    replace: "an evil"
+    word: true
+    propagate_case: true
+  - trigger: "a executable"
+    replace: "an executable"
+    word: true
+    propagate_case: true
+  - trigger: "a installed"
+    replace: "an installed"
+    word: true
+    propagate_case: true
+  - trigger: "a ability"
+    replace: "an ability"
+    word: true
+    propagate_case: true
+  - trigger: "a ontology"
+    replace: "an ontology"
+    word: true
+    propagate_case: true
+  - trigger: "a IT"
+    replace: "an IT"
+    word: true
+    propagate_case: true
+  - trigger: "a interactive"
+    replace: "an interactive"
+    word: true
+    propagate_case: true
+  - trigger: "a update"
+    replace: "an update"
+    word: true
+    propagate_case: true
+  - trigger: "the our"
+    replace: "our"
+    word: true
+    propagate_case: true
+
+  # "evergreen" starts with a vowel sound; "a evergreen" is never correct.
+  - trigger: "a evergreen"
+    replace: "an evergreen"
+    word: true
+    propagate_case: true
+  # "OAuth" starts with a vowel sound; "a oauth" is never correct.
+  - trigger: "a oauth"
+    replace: "an OAuth"
+    word: true
+    propagate_case: true
+
+  - trigger: "for last two weeks"
+    replace: "for the last two weeks"
+    word: true
+    propagate_case: true
+  - trigger: "next to search bar"
+    replace: "next to the search bar"
+    word: true
+    propagate_case: true
+  - trigger: "a agent"
+    replace: "an agent"
+    word: true
+    propagate_case: true
+  - trigger: "have accompanying skill"
+    replace: "have an accompanying skill"
+    word: true
+    propagate_case: true
+  - trigger: "a interesting"
+    replace: "an interesting"
+    word: true
+    propagate_case: true
+  - trigger: "a issue"
+    replace: "an issue"
+    word: true
+    propagate_case: true
+  - trigger: "such a AI"
+    replace: "such an AI"
+    word: true
+    propagate_case: true
+
   - {trigger: "a input", replace: "an input", word: true, propagate_case: true}
   - {trigger: "a image", replace: "an image", word: true, propagate_case: true}
   - {trigger: "a array", replace: "an array", word: true, propagate_case: true}
@@ -20,12 +190,8 @@ matches:
   - {trigger: "a sdk", replace: "an SDK", word: true, propagate_case: true}
   - {trigger: "a html", replace: "an HTML", word: true, propagate_case: true}
   - {trigger: "a ios", replace: "an iOS", word: true, propagate_case: true}
-  - {trigger: "a evergreen", replace: "an evergreen", word: true, propagate_case: true}
-  - {trigger: "a interactive", replace: "an interactive", word: true, propagate_case: true}
-  - {trigger: "a appropriate", replace: "an appropriate", word: true, propagate_case: true}
   - {trigger: "a actual", replace: "an actual", word: true, propagate_case: true}
   - {trigger: "a optional", replace: "an optional", word: true, propagate_case: true}
-  - {trigger: "a official", replace: "an official", word: true, propagate_case: true}
   - {trigger: "a additional", replace: "an additional", word: true, propagate_case: true}
   - {trigger: "a extra", replace: "an extra", word: true, propagate_case: true}
   - {trigger: "a easy", replace: "an easy", word: true, propagate_case: true}
@@ -34,14 +200,11 @@ matches:
   - {trigger: "a error", replace: "an error", word: true, propagate_case: true}
   - {trigger: "a option", replace: "an option", word: true, propagate_case: true}
   - {trigger: "a app", replace: "an app", word: true, propagate_case: true}
-  - {trigger: "a agent", replace: "an agent", word: true, propagate_case: true}
   - {trigger: "a animation", replace: "an animation", word: true, propagate_case: true}
   - {trigger: "a index", replace: "an index", word: true, propagate_case: true}
   - {trigger: "a idea", replace: "an idea", word: true, propagate_case: true}
-  - {trigger: "a issue", replace: "an issue", word: true, propagate_case: true}
   - {trigger: "a outline", replace: "an outline", word: true, propagate_case: true}
   - {trigger: "a overview", replace: "an overview", word: true, propagate_case: true}
-  - {trigger: "a update", replace: "an update", word: true, propagate_case: true}
   - {trigger: "a upgrade", replace: "an upgrade", word: true, propagate_case: true}
   - {trigger: "a hour", replace: "an hour", word: true, propagate_case: true}
   - {trigger: "an short", replace: "a short", word: true, propagate_case: true}

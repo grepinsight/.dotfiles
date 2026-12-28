@@ -1,9 +1,55 @@
+-- Vault root comes from $OBSIDIAN_VAULT; see lua/util/vault.lua.
+local vault = require("util.vault")
+
+-- The hledger account mapper lives outside this repo, so its path is resolved at call time
+-- rather than hardcoded. Same reasoning as `util/vault.lua`, and for the same reason: this
+-- config is tracked and the repo is public, so a checkout under another username pointed at
+-- an absolute `/Users/<someone>/...` path that does not exist.
+--
+-- Resolution order:
+--   1. `$HLEDGER_MAPPER` -- full path to the script, for a non-standard location
+--   2. `$SCRATCH_DIR`    -- the scratch root, if one is exported
+--   3. `~/scratch`       -- last-resort default, which is where it actually lives
+local HLEDGER_MAPPER_REL = "2024-11-04--lua-hledger/mapper.lua"
+
+---@return string
+local function hledger_mapper_path()
+  local explicit = vim.env.HLEDGER_MAPPER
+  if explicit ~= nil and explicit ~= "" then
+    return vim.fs.normalize(explicit)
+  end
+  local root = vim.env.SCRATCH_DIR
+  if root == nil or root == "" then
+    root = "~/scratch"
+  end
+  return vim.fs.joinpath(vim.fs.normalize(root), HLEDGER_MAPPER_REL)
+end
+
 -- Define a function to call the Lua script
 function SuggestAccounts()
+  local script_path = hledger_mapper_path()
+  -- Checked before the prompt, not after: asking for a description and then failing wastes
+  -- the typing, and the old code failed with a raw `lua: cannot open ...` instead.
+  if vim.fn.filereadable(script_path) == 0 then
+    vim.notify(
+      ("SuggestAccounts: no mapper script at %s. Set $HLEDGER_MAPPER to its full path, or "
+        .. "$SCRATCH_DIR to the directory containing %s."):format(script_path, HLEDGER_MAPPER_REL),
+      vim.log.levels.ERROR
+    )
+    return
+  end
+
   local transaction_description = vim.fn.input("Enter transaction description: ")
-  local script_path = "/Users/me/scratch/2024-11-04--lua-hledger/mapper.lua"
-  local command = string.format("lua %s %q", script_path, transaction_description)
-  os.execute(command)
+  if transaction_description == "" then
+    return
+  end
+
+  -- `shellescape` on both, because `%q` is Lua's string quoting and not the shell's, and
+  -- the path was previously unquoted entirely, so a space anywhere in it split the command.
+  os.execute(("lua %s %s"):format(
+    vim.fn.shellescape(script_path),
+    vim.fn.shellescape(transaction_description)
+  ))
 end
 
 -- Create a Neovim command to trigger the function
@@ -12,10 +58,31 @@ vim.api.nvim_create_user_command("SuggestAccounts", SuggestAccounts, {})
 -- Daily notes command
 function OpenDaily(opts)
   local date = os.date("%Y-%m-%d")
-  local filepath = vim.fn.expand("~/Thoughts/02-Calendar/Daily/" .. date .. ".md")
+  local filepath = vault.path("02-Calendar/Daily", date .. ".md")
 
   -- Create directory if it doesn't exist
-  vim.fn.mkdir(vim.fn.expand("~/Thoughts/02-Calendar/Daily"), "p")
+  vim.fn.mkdir(vault.path("02-Calendar/Daily"), "p")
+
+  -- Open file based on provided argument
+  if opts.args == "vertical" or opts.args == "v" then
+    vim.cmd("vsplit " .. filepath)
+  elseif opts.args == "horizontal" or opts.args == "h" then
+    vim.cmd("split " .. filepath)
+  else
+    vim.cmd("edit " .. filepath)
+  end
+end
+
+-- Yesterday's daily note command
+function OpenYesterday(opts)
+  local t = os.date("*t")
+  t.day = t.day - 1
+  t.hour = 12 -- midday so DST shifts can't roll the date over
+  local date = os.date("%Y-%m-%d", os.time(t))
+  local filepath = vault.path("02-Calendar/Daily", date .. ".md")
+
+  -- Create directory if it doesn't exist
+  vim.fn.mkdir(vault.path("02-Calendar/Daily"), "p")
 
   -- Open file based on provided argument
   if opts.args == "vertical" or opts.args == "v" then
@@ -32,10 +99,10 @@ function OpenWeekly(opts)
   -- Get ISO week number and year
   local year = os.date("%Y")
   local week = os.date("%V")
-  local filepath = vim.fn.expand("~/Thoughts/02-Calendar/Weekly/" .. year .. "-W" .. week .. ".md")
+  local filepath = vault.path("02-Calendar/Weekly", year .. "-W" .. week .. ".md")
 
   -- Create directory if it doesn't exist
-  vim.fn.mkdir(vim.fn.expand("~/Thoughts/02-Calendar/Weekly"), "p")
+  vim.fn.mkdir(vault.path("02-Calendar/Weekly"), "p")
 
   -- Open file based on provided argument
   if opts.args == "vertical" or opts.args == "v" then
@@ -52,10 +119,10 @@ function OpenQuarterly(opts)
   local year = os.date("%Y")
   local month = tonumber(os.date("%m"))
   local quarter = math.ceil(month / 3)
-  local filepath = vim.fn.expand("~/Thoughts/02-Calendar/Quarterly/" .. year .. "-Q" .. quarter .. ".md")
+  local filepath = vault.path("02-Calendar/Quarterly", year .. "-Q" .. quarter .. ".md")
 
   -- Create directory if it doesn't exist
-  vim.fn.mkdir(vim.fn.expand("~/Thoughts/02-Calendar/Quarterly"), "p")
+  vim.fn.mkdir(vault.path("02-Calendar/Quarterly"), "p")
 
   -- Open file based on provided argument
   if opts.args == "vertical" or opts.args == "v" then
@@ -70,10 +137,10 @@ end
 -- Yearly notes command
 function OpenYearly(opts)
   local year = os.date("%Y")
-  local filepath = vim.fn.expand("~/Thoughts/02-Calendar/Yearly/" .. year .. ".md")
+  local filepath = vault.path("02-Calendar/Yearly", year .. ".md")
 
   -- Create directory if it doesn't exist
-  vim.fn.mkdir(vim.fn.expand("~/Thoughts/02-Calendar/Yearly"), "p")
+  vim.fn.mkdir(vault.path("02-Calendar/Yearly"), "p")
 
   -- Open file based on provided argument
   if opts.args == "vertical" or opts.args == "v" then
@@ -94,10 +161,18 @@ vim.api.nvim_create_user_command("Daily", OpenDaily, {
   desc = "Open daily note for today",
 })
 
+vim.api.nvim_create_user_command("Yesterday", OpenYesterday, {
+  nargs = "?",
+  complete = function(ArgLead, CmdLine, CursorPos)
+    return { "vertical", "horizontal", "v", "h" }
+  end,
+  desc = "Open daily note for yesterday",
+})
+
 -- Open last N daily notes (skipping dates without files)
 function OpenRecentDailies(opts)
   local count = tonumber(opts.args) or 5
-  local dir = vim.fn.expand("~/Thoughts/02-Calendar/Daily/")
+  local dir = vault.path("02-Calendar/Daily")
   local day_seconds = 86400
   local now = os.time()
   local found = 0
@@ -108,7 +183,7 @@ function OpenRecentDailies(opts)
     days_checked = days_checked + 1
     local t = now - (days_checked * day_seconds)
     local date = os.date("%Y-%m-%d", t)
-    local filepath = dir .. date .. ".md"
+    local filepath = vim.fs.joinpath(dir, date .. ".md")
 
     if vim.fn.filereadable(filepath) == 1 then
       found = found + 1
@@ -154,7 +229,7 @@ vim.api.nvim_create_user_command("Yearly", OpenYearly, {
 
 -- Todo command to open TODO.md
 vim.api.nvim_create_user_command("Todo", function(opts)
-  local filepath = vim.fn.expand("~/Thoughts/TODO.md")
+  local filepath = vault.path("TODO.md")
 
   -- Open file based on provided argument
   if opts.args == "vertical" or opts.args == "v" then
@@ -1332,3 +1407,174 @@ for name, lines in pairs(ELEMENTS) do
     desc = "Insert periodic-table position of " .. name .. " at the cursor",
   })
 end
+
+-- ============================================================================
+-- Typewriter mode  (arnamak/stay-centered.nvim)
+-- Keeps the current line vertically centered while writing via `zz` recentering
+-- (not the scrolloff trick), so the active last line stays centered as you type.
+-- The plugin loads disabled (see lua/plugins.lua); this only toggles it.
+-- Caveat: the top ~half-screen of a file can't center (no virtual space above
+-- line 1 in Neovim); centering engages once you're past a half screen.
+-- ============================================================================
+local typewriter_on = false
+
+vim.api.nvim_create_user_command("Typewriter", function()
+  require("stay-centered").toggle()
+  typewriter_on = not typewriter_on
+  vim.notify("Typewriter mode " .. (typewriter_on and "ON" or "OFF"), vim.log.levels.INFO)
+end, {
+  desc = "Toggle typewriter mode (keep the current line vertically centered)",
+})
+
+vim.keymap.set("n", "<leader>tw", "<cmd>Typewriter<CR>", {
+  desc = "Toggle typewriter mode",
+  silent = true,
+})
+
+-- ============================================================================
+-- ClaudeAsk: send a selection to Claude Code as a background job
+-- Logic lives in lua/util/claude.lua; read that file's header for the flow and
+-- for why this uses jobstart instead of a terminal split.
+-- ============================================================================
+local claude = require("util.claude")
+
+vim.api.nvim_create_user_command("ClaudeAsk", claude.ask, {
+  range = true,
+  nargs = "*",
+  desc = "Send the range to `claude -p` as a background job (prompts when given no args)",
+})
+
+vim.api.nvim_create_user_command("ClaudeLast", claude.last, {
+  desc = "Open the most recently finished Claude reply in a split",
+})
+
+vim.api.nvim_create_user_command("ClaudeJobs", claude.list, {
+  desc = "List this session's Claude background jobs",
+})
+
+vim.keymap.set("v", "<leader>cc", ":ClaudeAsk<CR>", {
+  desc = "Send selection to Claude Code (background)",
+  silent = true,
+})
+
+-- Same command, forcing whole-buffer context. The prompt still comes from
+-- vim.ui.input, because an empty prompt after the +full token falls through.
+vim.keymap.set("v", "<leader>cf", ":ClaudeAsk +full<CR>", {
+  desc = "Send selection to Claude Code with whole-buffer context",
+  silent = true,
+})
+
+-- Same command with every customisation off: no skills, plugins, hooks,
+-- CLAUDE.md or MCP servers. For when the surrounding config is the problem.
+vim.api.nvim_create_user_command("ClaudeRaw", function(o)
+  claude.ask(o, { raw = true })
+end, {
+  range = true,
+  nargs = "*",
+  desc = "Like :ClaudeAsk with skills, plugins, hooks, CLAUDE.md and MCP disabled",
+})
+
+vim.api.nvim_create_user_command("ClaudeSave", claude.save, {
+  count = true,
+  nargs = 1,
+  bang = true,
+  complete = "file",
+  desc = "Write a Claude reply to a path (:[count]ClaudeSave[!] {path})",
+})
+
+vim.api.nvim_create_user_command("ClaudeExport", claude.export, {
+  count = true,
+  desc = "Export a Claude reply to a vault note (:[count]ClaudeExport)",
+})
+
+vim.keymap.set("v", "<leader>cr", ":ClaudeRaw<CR>", {
+  desc = "Send selection to Claude Code, raw (no skills/plugins/CLAUDE.md)",
+  silent = true,
+})
+
+vim.keymap.set("n", "<leader>ce", "<cmd>ClaudeExport<CR>", {
+  desc = "Export the last Claude reply to a vault note",
+  silent = true,
+})
+
+-- ============================================================================
+-- ClaudeAnalyze: break down the English of a selection
+-- Prompt lives in lua/util/english.lua; the job plumbing is the same
+-- util.claude one, so :ClaudeLast / :ClaudeSave / :ClaudeExport all apply.
+-- ============================================================================
+local english = require("util.english")
+
+vim.api.nvim_create_user_command("ClaudeAnalyze", english.analyze, {
+  range = true,
+  nargs = "*",
+  desc = "Break the range's English into verbs, nouns, adjectives, idioms and sentence structures",
+})
+
+-- Visual-mode slot only. Normal-mode <leader>ca is the LSP code action
+-- (lua/plugins/lsp/init.lua), and this command has no normal-mode meaning.
+vim.keymap.set("v", "<leader>ca", ":ClaudeAnalyze<CR>", {
+  desc = "Analyze selection's English (verbs, nouns, adjectives, idioms, structures)",
+  silent = true,
+})
+
+-- ============================================================================
+-- Capture: a thought into the vault's 00-Capture folder, one file per thought
+-- The writer is ~/bin/capture (~/.dotfiles/capture); this is the Neovim door of
+-- four (shell, Hammerspoon cmd+shift+alt+N, Raycast, here). Nothing on this
+-- path calls a model, so it cannot be slow and cannot fail on a network.
+-- ============================================================================
+local capture = require("util.capture")
+
+vim.api.nvim_create_user_command("Capture", function(opts)
+  local run_opts = { source = "nvim", open = opts.bang }
+
+  -- A range wins over args: `:'<,'>Capture` is the visual-mode path and comes
+  -- with no args of its own.
+  if opts.range > 0 then
+    local lines = vim.api.nvim_buf_get_lines(0, opts.line1 - 1, opts.line2, false)
+    capture.run(capture.selection_text(lines), run_opts)
+    return
+  end
+
+  if opts.args ~= "" then
+    capture.run(opts.args, run_opts)
+    return
+  end
+
+  vim.ui.input({ prompt = "Capture: " }, function(text)
+    -- nil means the prompt was cancelled, which is not a failure worth a message.
+    if text then
+      capture.run(text, run_opts)
+    end
+  end)
+end, {
+  nargs = "*",
+  range = true,
+  bang = true,
+  desc = "Capture a thought into the vault's 00-Capture folder (! also opens it)",
+})
+
+vim.keymap.set("n", "<leader>nc", ":Capture<CR>", {
+  desc = "Capture a thought (prompts)",
+  silent = true,
+})
+
+vim.keymap.set("v", "<leader>nc", ":Capture<CR>", {
+  desc = "Capture the selection as a thought",
+  silent = true,
+})
+
+-- :Captures -- the read side of :Capture. A one-line capture's filename is
+-- already the thought, so reviewing them is a list problem, not an open-a-file
+-- problem; `~/bin/captures --json` supplies the list and telescope renders it.
+vim.api.nvim_create_user_command("Captures", function(opts)
+  capture.pick({ limit = tonumber(opts.args) })
+end, {
+  nargs = "?",
+  desc = "Pick from recent captures, newest first (optional count, default 200)",
+})
+
+vim.keymap.set("n", "<leader>nC", ":Captures<CR>", {
+  desc = "Browse recent captures",
+  silent = true,
+})

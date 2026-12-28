@@ -206,8 +206,6 @@ export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME:$PATH"
 # pnpm end
 #
-command -v zellij &>/dev/null && eval "$(zellij setup --generate-completion zsh)"
-
 . "$HOME/.cargo/env"
 
 export PATH=/Applications/SnowSQL.app/Contents/MacOS:$PATH
@@ -356,7 +354,7 @@ alias tm='task-master'
 alias taskmaster='task-master'
 
 # opencode
-export PATH=/Users/me/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # VoiceMode MCP - text-only mode (skip TTS, voice input only)
 export VOICEMODE_SKIP_TTS=true
@@ -364,17 +362,21 @@ export VOICEMODE_SKIP_TTS=true
 #echo "[BENCH] rest took ${duration}ms"
 
 # Added by dbt installer
-export PATH="$PATH:/Users/me/.local/bin"
+# [doctor 2026-09-02] redundant: ~/.local/bin is already added idempotently by
+# `. "$HOME/.local/bin/env"` above. Uncomment if PATH resolution ever breaks.
+# export PATH="$PATH:$HOME/.local/bin"
 
 # dbt aliases
-alias dbtf=/Users/me/.local/bin/dbt
+alias dbtf=$HOME/.local/bin/dbt
 
 
 fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
 zstyle ':completion:*' menu select
 
-export PATH="$HOME/.local/bin:$PATH"
+# [doctor 2026-09-02] redundant: ~/.local/bin is already added idempotently by
+# `. "$HOME/.local/bin/env"` above. Uncomment if PATH resolution ever breaks.
+# export PATH="$HOME/.local/bin:$PATH"
 
 export KITTY_LIGHT="Solarized Light"
 export KITTY_DARK="Catppuccin-Mocha"
@@ -388,5 +390,14 @@ td() {
 }
 
 # opencode
-export PATH=/Users/me/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
+
+# Cortex CLI completion (disable via /settings in cortex)
+[[ -s ~/.zsh/completions/cortex.zsh ]] && source ~/.zsh/completions/cortex.zsh
+
+
+# Added by Antigravity CLI installer
+# [doctor 2026-09-02] redundant: ~/.local/bin is already added idempotently by
+# `. "$HOME/.local/bin/env"` above. Uncomment if PATH resolution ever breaks.
+# export PATH="$HOME/.local/bin:$PATH"

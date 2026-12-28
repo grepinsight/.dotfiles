@@ -1,34 +1,122 @@
-# english-fix--phrasing.yml
+# English fix autocorrect: idiom and phrasing.
 #
-# Multi-word strings from the English Fix Log that are never correct in any context.
-# Same gate as english-fix--spelling.yml: a phrase that is defensible in some register
-# does NOT belong here. `visually see` and `auto update` were both rejected on that
-# ground, since each is correct in a contrast or as a verb phrase.
+# PUBLIC REPO. Generic English only, in the entries AND in these comments.
+# Only fixed idioms where the wrong string is never correct in any context.
 
 matches:
-  # `sub` is a bound prefix, so the spaced form leaves a fragment, never a loose compound.
-  - {trigger: "sub millisecond", replace: "sub-millisecond", word: true}
+  # `turn X into Y` is the idiom; `turn it as` is never correct.
+  - trigger: "turn it as a"
+    replace: "turn it into a"
+    word: true
+    propagate_case: true
 
-  # `for no reason` is fixed in the singular, the way `on purpose` and `by mistake` are.
-  - {trigger: "for no reasons", replace: "for no reason", word: true}
+  # pbcopy is a command you send data TO, never a container data sits IN.
+  # Three different prepositions were tried across four attempts before this one.
+  # No legitimate "in pbcopy" exists.
+  - trigger: "in pbcopy"
+    replace: "to pbcopy"
+    word: true
+    propagate_case: true
+  # `business days` and `working days` are the same unit; stacking both is never correct.
+  - trigger: "business working days"
+    replace: "business days"
+    word: true
+    propagate_case: true
 
-  # `well` intensifies participles (`well known`, `well written`), not plain adjectives.
-  - {trigger: "well legible", replace: "legible", word: true}
+  # `do` before a bare verb only works in a question, a negation, or an emphatic.
+  # A `to`-infinitive has no slot for it, so `to do get` is never correct.
+  - trigger: "to do get"
+    replace: "to get"
+    word: true
+    propagate_case: true
+
+  # `big of a` is licensed only after a degree word (that / too / so / how / this).
+  # With none present the `of` has nothing to attach to, so this is never correct.
+  - trigger: "not big of a"
+    replace: "not that big of a"
+    word: true
+    propagate_case: true
+
+  - trigger: "did research a bit"
+    replace: "did a bit of research"
+    word: true
+    propagate_case: true
+  - trigger: "go into details"
+    replace: "go into detail"
+    word: true
+    propagate_case: true
+  - trigger: "& etc."
+    replace: "etc."
+    word: true
+    propagate_case: true
+  - trigger: "showing its ugly head"
+    replace: "rearing its ugly head"
+    word: true
+    propagate_case: true
+  - trigger: "every one hour"
+    replace: "every hour"
+    word: true
+    propagate_case: true
+  - trigger: "caught my eyes"
+    replace: "caught my eye"
+    word: true
+    propagate_case: true
+  - trigger: "what each this is"
+    replace: "what each of these is"
+    word: true
+    propagate_case: true
+  - trigger: "start off of"
+    replace: "start from"
+    word: true
+    propagate_case: true
+  - trigger: "how do they look like"
+    replace: "what do they look like"
+    word: true
+    propagate_case: true
+  - trigger: "how does it look like"
+    replace: "what does it look like"
+    word: true
+    propagate_case: true
+  - trigger: "with the risk of"
+    replace: "at the risk of"
+    word: true
+    propagate_case: true
+  - trigger: "if not done so already"
+    replace: "if not already done"
+    word: true
+    propagate_case: true
+
+  - trigger: "make it properly work"
+    replace: "make it work properly"
+    word: true
+    propagate_case: true
+  - trigger: "and etc"
+    replace: "etc"
+    word: true
+    propagate_case: true
+  - trigger: "kinda of"
+    replace: "kind of"
+    word: true
+    propagate_case: true
+  - trigger: "widenet"
+    replace: "wide net"
+    word: true
+    propagate_case: true
+  - trigger: "have another agent to"
+    replace: "have another agent"
+    word: true
+    propagate_case: true
 
   # The idiom takes `for`: an area where improvement is still possible. `of` reads as the
   # improvement already happening. Number is left alone, so `an area` and `areas` both survive.
   - {trigger: "area of improvement", replace: "area for improvement", word: true}
   - {trigger: "areas of improvement", replace: "areas for improvement", word: true}
-
   # `one of` picks from a known set, and a bare plural cannot follow it.
   - {trigger: "one of steps", replace: "one of the steps", word: true}
-
   # A plural subject after `there` takes `are`; the closed compound `screenshots` is the standard spelling.
   - {trigger: "there is no screen shots", replace: "there are no screenshots", word: true}
   - {trigger: "there is no screenshots", replace: "there are no screenshots", word: true}
-
-  # `explicit` opens on a vowel sound, so the article is `an`; the drill list's most frequent slip (63 instances).
+  # `explicit` opens on a vowel sound, so the article is `an`.
   - {trigger: "a explicit", replace: "an explicit", word: true}
-
   # `u` is chat shorthand for `you`; in prose `u are` always means `you're`.
   - {trigger: "u are", replace: "you're", word: true, propagate_case: true}
